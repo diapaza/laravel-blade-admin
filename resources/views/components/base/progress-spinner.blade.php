@@ -1,57 +1,83 @@
 @props([
     'value' => null,
-    'size' => 56,
-    'strokeWidth' => 5,
-    'color' => 'brand',
+    'mode' => null,
+    'size' => 'md',
+    'strokeWidth' => 4,
+    'color' => 'primary',
     'label' => null,
+    'showValue' => true,
 ])
 
 @php
-    $radius = ($size - $strokeWidth) / 2;
+    $resolvedMode = $mode ?? ($value === null ? 'indeterminate' : 'determinate');
+    $pct = $resolvedMode === 'indeterminate' ? 0 : max(0, min(100, (float) $value));
+
+    $dimensions = is_numeric($size)
+        ? ['px' => (int) $size, 'text' => 'text-xs']
+        : match ($size) {
+            'sm' => ['px' => 28, 'text' => 'text-[9px]'],
+            'lg' => ['px' => 64, 'text' => 'text-xs'],
+            'xl' => ['px' => 80, 'text' => 'text-sm'],
+            default => ['px' => 44, 'text' => 'text-[11px]'],
+        };
+
+    $sizePx = $dimensions['px'];
+    $radius = 24 - ((float) $strokeWidth / 2) - 1;
     $circumference = 2 * pi() * $radius;
-    $indeterminate = $value === null;
-    $pct = $indeterminate ? 25 : max(0, min(100, (float) $value));
-    $offset = $circumference - ($pct / 100) * $circumference;
+    $offset = $circumference * (1 - ($pct / 100));
 
     $strokeClass = match ($color) {
-        'success' => 'text-success-500',
-        'warning' => 'text-warning-500',
-        'error' => 'text-error-500',
-        'info' => 'text-blue-light-500',
-        default => 'text-brand-500',
+        'brand' => 'stroke-brand-500',
+        'success' => 'stroke-success-500',
+        'warning' => 'stroke-warning-500',
+        'error' => 'stroke-error-500',
+        'info' => 'stroke-blue-light-500',
+        default => 'stroke-brand-500',
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'inline-flex flex-col items-center gap-1.5']) }}>
-    <div class="relative inline-flex items-center justify-center" style="width: {{ $size }}px; height: {{ $size }}px;">
-        <svg class="{{ $indeterminate ? 'animate-spin' : '-rotate-90' }}" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 {{ $size }} {{ $size }}">
+<div
+    {{ $attributes->merge(['class' => 'inline-flex flex-col items-center justify-center gap-1.5']) }}
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    @if ($resolvedMode === 'determinate') aria-valuenow="{{ (int) round($pct) }}" @endif
+    aria-label="{{ $label ?: 'Loading' }}"
+>
+    <div class="relative inline-flex items-center justify-center" style="width: {{ $sizePx }}px; height: {{ $sizePx }}px;">
+        <svg
+            class="h-full w-full -rotate-90 {{ $resolvedMode === 'indeterminate' ? 'spinner-rotate' : '' }}"
+            viewBox="0 0 48 48"
+            fill="none"
+        >
             <circle
-                cx="{{ $size / 2 }}"
-                cy="{{ $size / 2 }}"
+                cx="24"
+                cy="24"
                 r="{{ $radius }}"
-                fill="none"
-                stroke="currentColor"
                 stroke-width="{{ $strokeWidth }}"
-                class="text-gray-200 dark:text-gray-800"
+                class="stroke-gray-200 dark:stroke-gray-800"
             />
             <circle
-                cx="{{ $size / 2 }}"
-                cy="{{ $size / 2 }}"
+                cx="24"
+                cy="24"
                 r="{{ $radius }}"
                 fill="none"
-                stroke="currentColor"
                 stroke-width="{{ $strokeWidth }}"
                 stroke-linecap="round"
                 stroke-dasharray="{{ $circumference }}"
-                stroke-dashoffset="{{ $offset }}"
-                class="transition-all duration-300 {{ $strokeClass }}"
+                @if ($resolvedMode === 'determinate') stroke-dashoffset="{{ $offset }}" @endif
+                class="{{ $strokeClass }} {{ $resolvedMode === 'indeterminate' ? 'spinner-dash' : 'transition-[stroke-dashoffset] duration-300 ease-out' }}"
             />
         </svg>
-        @if (! $indeterminate)
-            <span class="absolute text-xs font-semibold text-gray-800 dark:text-white/90">{{ round($pct) }}%</span>
+
+        @if ($resolvedMode === 'determinate' && $showValue)
+            <span class="absolute font-semibold text-gray-800 dark:text-white/90 {{ $dimensions['text'] }}">
+                {{ (int) round($pct) }}%
+            </span>
         @endif
     </div>
+
     @if ($label)
-        <span class="text-xs text-gray-500 dark:text-gray-400">{{ $label }}</span>
+        <span class="text-theme-xs font-medium text-gray-500 dark:text-gray-400">{{ $label }}</span>
     @endif
 </div>

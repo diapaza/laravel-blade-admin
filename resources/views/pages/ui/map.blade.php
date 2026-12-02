@@ -8,6 +8,9 @@
         ['id' => 'pc-1', 'type' => 'rect', 'label' => 'Workstation Dev 01', 'code' => 'INV-PC-104', 'category' => 'Workstation', 'status' => 'Disponible', 'assignedTo' => 'Soporte TI', 'x' => 440, 'y' => 60, 'width' => 150, 'height' => 56, 'fill' => '#465FFF'],
         ['id' => 'pc-2', 'type' => 'rect', 'label' => 'Workstation QA 02', 'code' => 'INV-PC-108', 'category' => 'Workstation', 'status' => 'Asignado', 'assignedTo' => 'Equipo QA', 'x' => 610, 'y' => 60, 'width' => 150, 'height' => 56, 'fill' => '#6366F1'],
         ['id' => 'rep-1', 'type' => 'rect', 'label' => 'UPS 3000VA', 'code' => 'INV-UPS-009', 'category' => 'Energía', 'status' => 'Disponible', 'assignedTo' => 'Almacén TI', 'x' => 60, 'y' => 320, 'width' => 150, 'height' => 56, 'fill' => '#059669'],
+        ['id' => 'mon-1', 'type' => 'rect', 'label' => 'Monitor UltraSharp', 'code' => 'INV-MON-008', 'category' => 'Monitor', 'status' => 'Disponible', 'assignedTo' => 'Almacén TI', 'x' => 230, 'y' => 320, 'width' => 150, 'height' => 56, 'fill' => '#0BA5EC'],
+        ['id' => 'prn-1', 'type' => 'rect', 'label' => 'LaserJet Pro', 'code' => 'INV-PRN-011', 'category' => 'Impresora', 'status' => 'Disponible', 'assignedTo' => 'Administración', 'x' => 400, 'y' => 320, 'width' => 150, 'height' => 56, 'fill' => '#12B76A'],
+        ['id' => 'lap-1', 'type' => 'rect', 'label' => 'MacBook Pro 14', 'code' => 'INV-LPT-009', 'category' => 'Laptop', 'status' => 'Asignado', 'assignedTo' => 'Jorge Ruiz', 'x' => 610, 'y' => 150, 'width' => 150, 'height' => 56, 'fill' => '#6366F1'],
     ];
 @endphp
 
@@ -17,19 +20,19 @@
     <div x-data="canvasMap(@js($initialAssets))" class="space-y-5">
         <!-- KPIs -->
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <x-base.card padding="p-4">
-                <p class="text-xs text-gray-500 dark:text-gray-400">Total Activos</p>
+            <x-base.card content-class="p-4">
+                <p class="text-xs text-gray-500 dark:text-gray-400">Equipos</p>
                 <p class="mt-1 text-2xl font-bold text-gray-900 dark:text-white" x-text="kpis.total"></p>
             </x-base.card>
-            <x-base.card padding="p-4">
+            <x-base.card content-class="p-4">
                 <p class="text-xs text-gray-500 dark:text-gray-400">Disponibles</p>
                 <p class="mt-1 text-2xl font-bold text-success-600 dark:text-success-400" x-text="kpis.available"></p>
             </x-base.card>
-            <x-base.card padding="p-4">
+            <x-base.card content-class="p-4">
                 <p class="text-xs text-gray-500 dark:text-gray-400">Asignados</p>
                 <p class="mt-1 text-2xl font-bold text-brand-600 dark:text-brand-400" x-text="kpis.assigned"></p>
             </x-base.card>
-            <x-base.card padding="p-4">
+            <x-base.card content-class="p-4">
                 <p class="text-xs text-gray-500 dark:text-gray-400">Mantenimiento</p>
                 <p class="mt-1 text-2xl font-bold text-warning-600 dark:text-warning-400" x-text="kpis.maintenance"></p>
             </x-base.card>
@@ -39,10 +42,10 @@
         <x-base.card padding="p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <x-base.button size="sm" @click="addPreset('pc')"><x-lucide-monitor class="h-4 w-4" /> + PC</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="addPreset('rack')"><x-lucide-server class="h-4 w-4" /> + Rack</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="addPreset('server')"><x-lucide-hard-drive class="h-4 w-4" /> + Servidor</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="addPreset('zone')"><x-lucide-square-dashed class="h-4 w-4" /> + Zona</x-base.button>
+                    <x-base.button size="sm" @click="addPreset('rack')"><x-lucide-server class="h-4 w-4" /> + Rack / Estante</x-base.button>
+                    <x-base.button size="sm" variant="outline" @click="addPreset('pc')"><x-lucide-monitor class="h-4 w-4" /> + Equipo PC</x-base.button>
+                    <x-base.button size="sm" variant="outline" @click="addPreset('server')"><x-lucide-hard-drive class="h-4 w-4" /> + Servidor / Red</x-base.button>
+                    <x-base.button size="sm" variant="outline" @click="addPreset('zone')"><x-lucide-square-dashed class="h-4 w-4" /> + Zona Almacén</x-base.button>
                     <x-base.vertical-divider />
                     <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
                         <input type="checkbox" x-model="showGrid" @change="render()" class="rounded border-gray-300 text-brand-500" />
@@ -54,11 +57,13 @@
                     </label>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <x-base.button size="sm" variant="outline" :disabled="true" title="Deshacer"><x-lucide-undo-2 class="h-3.5 w-3.5" /></x-base.button>
+                    <x-base.button size="sm" variant="outline" :disabled="true" title="Rehacer"><x-lucide-redo-2 class="h-3.5 w-3.5" /></x-base.button>
                     <x-base.button size="sm" variant="outline" @click="zoom(-0.15)">-</x-base.button>
                     <button type="button" @click="resetZoom()" class="min-w-12 text-center text-xs font-semibold text-gray-600 hover:text-brand-500 dark:text-gray-300" x-text="Math.round(scale * 100) + '%'"></button>
                     <x-base.button size="sm" variant="outline" @click="zoom(0.15)">+</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="copyJson()"><x-lucide-code class="h-3.5 w-3.5" /> JSON</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="exportPng()"><x-lucide-download class="h-3.5 w-3.5" /> PNG</x-base.button>
+                    <x-base.button size="sm" variant="outline" @click="copyJson()"><x-lucide-code class="h-3.5 w-3.5" /> Copiar JSON</x-base.button>
+                    <x-base.button size="sm" variant="outline" @click="exportPng()"><x-lucide-download class="h-3.5 w-3.5" /> Exportar PNG</x-base.button>
                 </div>
             </div>
         </x-base.card>
@@ -75,7 +80,7 @@
             <div class="xl:col-span-4">
                 <x-base.card class="h-full">
                     <div class="mb-4 flex items-center justify-between border-b border-gray-100 pb-3 dark:border-gray-800">
-                        <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90">Inspector de Activo</h3>
+                        <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90">Ficha del Activo</h3>
                         <template x-if="selectedItem">
                             <x-base.button size="sm" variant="danger" @click="deleteSelected()">
                                 <x-lucide-trash-2 class="h-3.5 w-3.5" /> Eliminar

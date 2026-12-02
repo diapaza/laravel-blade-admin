@@ -9,13 +9,16 @@
                 <div class="flex items-center gap-2">
                     <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Operaciones TI · Sprint Q4</h2>
                     <x-base.badge color="primary" size="sm">{{ $totalTasks }} tareas</x-base.badge>
+                    @if ($criticalCount > 0)
+                        <x-base.badge color="error" size="sm">{{ $criticalCount }} críticas</x-base.badge>
+                    @endif
                 </div>
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">Livewire + FormKit Drag & Drop.</p>
+                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">Arrastra tarjetas entre columnas.</p>
             </div>
         </div>
         <div class="flex items-center gap-4">
             <div class="w-40">
-                <x-base.progress-bar :value="$completionPct" color="success" size="sm" :show-label="true">Progreso</x-base.progress-bar>
+                <x-base.progress-bar :value="$completionPct" color="success" size="sm" label="Progreso" label-position="top" :show-value="true" />
             </div>
             <x-base.button size="sm" @click="createOpen = true">
                 <x-lucide-plus class="h-4 w-4" /> Nueva tarea
@@ -39,6 +42,7 @@
         @if ($search || $priorityFilter || $categoryFilter)
             <x-base.button size="sm" variant="outline" wire:click="clearFilters">Limpiar</x-base.button>
         @endif
+        <span class="ml-auto rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">{{ $filteredCount }} Resultados</span>
     </div>
 
     <!-- Columns -->
@@ -53,6 +57,9 @@
                             <h4 class="text-sm font-semibold text-gray-800 dark:text-white/90">{{ $col['title'] }}</h4>
                             <span class="rounded-full bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">{{ count($col['items']) }}</span>
                         </div>
+                        <button type="button" title="Agregar tarea en esta columna" class="rounded p-1 text-gray-400 hover:bg-gray-200/60 hover:text-brand-500 dark:hover:bg-white/5" @click="$wire.set('newColumnId', '{{ $col['id'] }}', true); createOpen = true">
+                            <x-lucide-plus class="h-4 w-4" />
+                        </button>
                     </div>
 
                     <div
@@ -75,12 +82,30 @@
                                 </div>
                                 <p class="text-sm font-semibold text-gray-800 dark:text-white/90">{{ $card['title'] }}</p>
                                 <p class="mt-1 line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{{ $card['description'] }}</p>
+                                <div class="mt-2.5 flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                                    <span class="inline-flex items-center gap-1">
+                                        <x-lucide-square-check class="h-3.5 w-3.5" />
+                                        {{ $card['checklistDone'] }}/{{ $card['checklistTotal'] }}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1">
+                                        <x-lucide-calendar class="h-3.5 w-3.5" />
+                                        {{ $card['dueDate'] }}
+                                    </span>
+                                </div>
                                 <div class="mt-3 flex items-center justify-between border-t border-gray-100 pt-2.5 dark:border-gray-800">
                                     <div class="flex items-center gap-2">
                                         <x-base.avatar :src="$card['avatar']" :alt="$card['owner']" size="xsmall" />
                                         <span class="font-mono text-[11px] text-gray-400">{{ $card['code'] }}</span>
                                     </div>
-                                    <div class="flex items-center gap-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="inline-flex items-center gap-1 text-[11px] text-gray-400" title="Comentarios">
+                                            <x-lucide-message-square class="h-3.5 w-3.5" />
+                                            {{ $card['comments'] }}
+                                        </span>
+                                        <span class="inline-flex items-center gap-1 text-[11px] text-gray-400" title="Adjuntos">
+                                            <x-lucide-paperclip class="h-3.5 w-3.5" />
+                                            {{ $card['attachments'] }}
+                                        </span>
                                         @if ($col['id'] !== 'done')
                                             <button type="button" title="Mover a Completado" wire:click="moveCard('{{ $card['id'] }}', 'done')" class="rounded p-1 text-gray-400 hover:bg-success-50 hover:text-success-600">
                                                 <x-lucide-check class="h-3.5 w-3.5" />
@@ -105,8 +130,7 @@
     </div>
 
     <!-- Create Modal -->
-    <div x-data="{ get open() { return createOpen }, set open(v) { createOpen = v } }">
-        <x-base.modal title="Nueva Tarea TI">
+    <x-base.modal state="createOpen" title="Nueva Tarea TI">
             <div class="space-y-4">
                 <div>
                     <x-base.label label="Título" required />
@@ -132,5 +156,4 @@
                 <x-base.button wire:click="addTask" @click="createOpen = false">Crear tarea</x-base.button>
             </x-slot:actions>
         </x-base.modal>
-    </div>
 </div>

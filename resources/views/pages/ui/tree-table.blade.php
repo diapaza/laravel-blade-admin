@@ -1,30 +1,95 @@
 @php
-    $orgTree = [
+    $fileColumns = [
+        ['key' => 'name', 'label' => 'Name'],
+        ['key' => 'size', 'label' => 'Size', 'width' => '140px'],
+        ['key' => 'type', 'label' => 'Type', 'width' => '160px'],
+    ];
+
+    $basicNodes = [
         [
-            'id' => 'eng',
-            'name' => 'Engineering Division',
-            'lead' => 'Elena Vasquez',
-            'members' => 42,
-            'budget' => '$1.4M',
-            'status' => 'Active',
-            'color' => 'success',
+            'key' => '0',
+            'data' => ['name' => 'Applications', 'size' => '100 MB', 'type' => 'Folder'],
             'children' => [
-                ['id' => 'fe', 'name' => 'Frontend Platform', 'lead' => 'Marco Silva', 'members' => 14, 'budget' => '$480K', 'status' => 'Active', 'color' => 'success'],
-                ['id' => 'be', 'name' => 'Core Backend & APIs', 'lead' => 'Lucia Torres', 'members' => 18, 'budget' => '$620K', 'status' => 'Active', 'color' => 'success'],
-                ['id' => 'infra', 'name' => 'Cloud & SRE', 'lead' => 'Carlos Ruiz', 'members' => 10, 'budget' => '$300K', 'status' => 'Hiring', 'color' => 'warning'],
+                [
+                    'key' => '0-0',
+                    'data' => ['name' => 'Vue', 'size' => '25 MB', 'type' => 'Folder'],
+                    'children' => [
+                        ['key' => '0-0-0', 'data' => ['name' => 'app.ts', 'size' => '12 KB', 'type' => 'TypeScript']],
+                        ['key' => '0-0-1', 'data' => ['name' => 'router.ts', 'size' => '8 KB', 'type' => 'TypeScript']],
+                    ],
+                ],
+                ['key' => '0-1', 'data' => ['name' => 'Laravel', 'size' => '75 MB', 'type' => 'Folder']],
             ],
         ],
         [
-            'id' => 'prod',
-            'name' => 'Product & Design',
-            'lead' => 'Sofia Mendoza',
-            'members' => 16,
-            'budget' => '$540K',
-            'status' => 'Active',
-            'color' => 'success',
+            'key' => '1',
+            'data' => ['name' => 'Documents', 'size' => '48 MB', 'type' => 'Folder'],
             'children' => [
-                ['id' => 'ux', 'name' => 'Design Systems', 'lead' => 'Ana Gomez', 'members' => 7, 'budget' => '$240K', 'status' => 'Active', 'color' => 'success'],
-                ['id' => 'pm', 'name' => 'Product Management', 'lead' => 'Diego Paredes', 'members' => 9, 'budget' => '$300K', 'status' => 'Review', 'color' => 'info'],
+                ['key' => '1-0', 'data' => ['name' => 'Architecture.pdf', 'size' => '14 MB', 'type' => 'PDF']],
+                ['key' => '1-1', 'data' => ['name' => 'Roadmap.xlsx', 'size' => '34 MB', 'type' => 'Spreadsheet']],
+            ],
+        ],
+    ];
+
+    $iconColumns = [
+        ['key' => 'name', 'label' => 'Resource'],
+        ['key' => 'size', 'label' => 'Size', 'width' => '130px'],
+        ['key' => 'status', 'label' => 'Status', 'width' => '140px', 'badge' => true],
+    ];
+
+    $iconNodes = [
+        [
+            'key' => 'd0',
+            'icon' => 'folder',
+            'data' => ['name' => 'Design System', 'size' => '64 MB', 'status' => 'Synced'],
+            'children' => [
+                [
+                    'key' => 'd0-0',
+                    'icon' => 'folder',
+                    'data' => ['name' => 'Components', 'size' => '42 MB', 'status' => 'Synced'],
+                    'children' => [
+                        ['key' => 'd0-0-0', 'icon' => 'file-text', 'data' => ['name' => 'BaseTree.vue', 'size' => '4.2 KB', 'status' => 'Synced']],
+                        ['key' => 'd0-0-1', 'icon' => 'file-text', 'data' => ['name' => 'BaseTreeTable.vue', 'size' => '6.8 KB', 'status' => 'Updated']],
+                    ],
+                ],
+                ['key' => 'd0-1', 'icon' => 'settings', 'data' => ['name' => 'tokens.css', 'size' => '22 MB', 'status' => 'Pending']],
+            ],
+        ],
+        [
+            'key' => 'd1',
+            'icon' => 'folder',
+            'data' => ['name' => 'Documentation', 'size' => '12 MB', 'status' => 'Synced'],
+            'children' => [
+                ['key' => 'd1-0', 'icon' => 'file-text', 'data' => ['name' => 'README.md', 'size' => '18 KB', 'status' => 'Synced']],
+            ],
+        ],
+    ];
+
+    $orgColumns = [
+        ['key' => 'name', 'label' => 'Department / Team'],
+        ['key' => 'lead', 'label' => 'Lead'],
+        ['key' => 'members', 'label' => 'Members', 'width' => '110px', 'align' => 'center'],
+        ['key' => 'budget', 'label' => 'Budget', 'width' => '130px', 'align' => 'right'],
+        ['key' => 'status', 'label' => 'Status', 'width' => '120px', 'badge' => true],
+    ];
+
+    $orgNodes = [
+        [
+            'key' => 'eng',
+            'icon' => 'folder',
+            'data' => ['name' => 'Engineering', 'lead' => 'Elena Rostova', 'members' => 28, 'budget' => '$420,000', 'status' => 'Active'],
+            'children' => [
+                ['key' => 'eng-fe', 'icon' => 'users', 'data' => ['name' => 'Frontend SPA', 'lead' => 'Carlos Mendez', 'members' => 12, 'budget' => '$180,000', 'status' => 'Hiring']],
+                ['key' => 'eng-be', 'icon' => 'users', 'data' => ['name' => 'Backend API', 'lead' => 'Sofia Kim', 'members' => 16, 'budget' => '$240,000', 'status' => 'Active']],
+            ],
+        ],
+        [
+            'key' => 'prod',
+            'icon' => 'folder',
+            'data' => ['name' => 'Product & Design', 'lead' => 'Marcus Vance', 'members' => 11, 'budget' => '$195,000', 'status' => 'Active'],
+            'children' => [
+                ['key' => 'prod-ux', 'icon' => 'users', 'data' => ['name' => 'UI/UX Systems', 'lead' => 'Lucia Vega', 'members' => 6, 'budget' => '$110,000', 'status' => 'Review']],
+                ['key' => 'prod-pm', 'icon' => 'users', 'data' => ['name' => 'Product Management', 'lead' => 'Daniel Park', 'members' => 5, 'budget' => '$85,000', 'status' => 'Active']],
             ],
         ],
     ];
@@ -33,74 +98,17 @@
 <x-layouts.admin title="TreeTable">
     <x-shared.page-breadcrumb pageTitle="TreeTable" />
 
-    <x-shared.component-card title="Organization TreeTable" desc="Tabla jerárquica expandible con búsqueda en vivo y acciones rápidas">
-        <div
-            x-data="{
-                search: '',
-                expanded: { eng: true, prod: true },
-                toggle(id) { this.expanded[id] = !this.expanded[id]; },
-                expandAll() { this.expanded = { eng: true, prod: true }; },
-                collapseAll() { this.expanded = { eng: false, prod: false }; }
-            }"
-            class="space-y-4"
-        >
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="w-full sm:w-64">
-                    <x-base.input x-model="search" placeholder="Filtrar área o líder..." />
-                </div>
-                <div class="flex gap-2">
-                    <x-base.button size="sm" variant="outline" @click="expandAll()">Expandir todo</x-base.button>
-                    <x-base.button size="sm" variant="outline" @click="collapseAll()">Colapsar todo</x-base.button>
-                </div>
-            </div>
+    <div class="space-y-6">
+        <x-shared.component-card title="Basic">
+            <x-base.tree-table :nodes="$basicNodes" :columns="$fileColumns" :default-expanded="['0', '0-0']" />
+        </x-shared.component-card>
 
-            <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
-                <table class="min-w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-800">
-                    <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:bg-gray-900/50 dark:text-gray-400">
-                        <tr>
-                            <th class="px-4 py-3">Departamento / Equipo</th>
-                            <th class="px-4 py-3">Líder</th>
-                            <th class="px-4 py-3 text-center">Miembros</th>
-                            <th class="px-4 py-3 text-right">Presupuesto</th>
-                            <th class="px-4 py-3 text-right">Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100 bg-white dark:divide-gray-800 dark:bg-gray-900">
-                        @foreach ($orgTree as $dept)
-                            <tr class="bg-gray-50/50 font-medium dark:bg-white/[0.02]">
-                                <td class="px-4 py-3">
-                                    <button type="button" @click="toggle('{{ $dept['id'] }}')" class="flex items-center gap-2 text-gray-900 dark:text-white">
-                                        <x-lucide-chevron-right class="h-4 w-4 text-gray-400 transition-transform" ::class="expanded['{{ $dept['id'] }}'] ? 'rotate-90' : ''" />
-                                        <x-lucide-building-2 class="h-4 w-4 text-brand-500" />
-                                        <span>{{ $dept['name'] }}</span>
-                                    </button>
-                                </td>
-                                <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{{ $dept['lead'] }}</td>
-                                <td class="px-4 py-3 text-center text-gray-700 dark:text-gray-300">{{ $dept['members'] }}</td>
-                                <td class="px-4 py-3 text-right text-gray-900 dark:text-white">{{ $dept['budget'] }}</td>
-                                <td class="px-4 py-3 text-right"><x-base.badge :color="$dept['color']">{{ $dept['status'] }}</x-base.badge></td>
-                            </tr>
-                            @foreach ($dept['children'] as $team)
-                                <tr
-                                    x-show="expanded['{{ $dept['id'] }}'] && (!search || '{{ strtolower($team['name'] . ' ' . $team['lead']) }}'.includes(search.toLowerCase()))"
-                                    class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]"
-                                >
-                                    <td class="py-3 pl-12 pr-4 text-gray-700 dark:text-gray-300">
-                                        <span class="inline-flex items-center gap-2">
-                                            <x-lucide-users class="h-3.5 w-3.5 text-gray-400" />
-                                            {{ $team['name'] }}
-                                        </span>
-                                    </td>
-                                    <td class="px-4 py-3 text-gray-600 dark:text-gray-400">{{ $team['lead'] }}</td>
-                                    <td class="px-4 py-3 text-center text-gray-600 dark:text-gray-400">{{ $team['members'] }}</td>
-                                    <td class="px-4 py-3 text-right font-medium text-gray-800 dark:text-white/90">{{ $team['budget'] }}</td>
-                                    <td class="px-4 py-3 text-right"><x-base.badge :color="$team['color']">{{ $team['status'] }}</x-base.badge></td>
-                                </tr>
-                            @endforeach
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </x-shared.component-card>
+        <x-shared.component-card title="With Icons & Custom Cells">
+            <x-base.tree-table :nodes="$iconNodes" :columns="$iconColumns" :default-expanded="['d0', 'd0-0']" />
+        </x-shared.component-card>
+
+        <x-shared.component-card title="Organization TreeTable">
+            <x-base.tree-table :nodes="$orgNodes" :columns="$orgColumns" :default-expanded="['eng', 'prod']" />
+        </x-shared.component-card>
+    </div>
 </x-layouts.admin>

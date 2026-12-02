@@ -1,11 +1,16 @@
 @props([
-    'initialContent' => '',
+    'initialContent' => null,
+    'value' => null,
     'placeholder' => 'Escribe aquí tu contenido...',
     'minHeight' => '240px',
 ])
 
+@php
+    $content = $initialContent ?? $value ?? '';
+@endphp
+
 <div
-    x-data="richEditor({ initialContent: @js($initialContent), placeholder: @js($placeholder) })"
+    x-data="richEditor({ initialContent: @js($content), placeholder: @js($placeholder) })"
     class="overflow-hidden rounded-xl border border-gray-300 bg-white shadow-theme-xs focus-within:border-brand-300 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900"
 >
     <!-- Toolbar -->

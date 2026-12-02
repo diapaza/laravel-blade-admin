@@ -1,8 +1,14 @@
 @props(['items' => [], 'multiple' => false, 'defaultOpen' => null])
 
+@php
+    $openKeys = is_array($defaultOpen)
+        ? array_values($defaultOpen)
+        : ($defaultOpen ? [$defaultOpen] : []);
+@endphp
+
 <div
     x-data="{
-        openKeys: @js($defaultOpen ? [$defaultOpen] : []),
+        openKeys: @js($openKeys),
         toggle(key) {
             if (this.openKeys.includes(key)) {
                 this.openKeys = this.openKeys.filter(k => k !== key);
@@ -17,7 +23,8 @@
         <div>
             <button
                 type="button"
-                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-gray-50 dark:hover:bg-white/[0.03]"
+                @disabled(! empty($item['disabled']))
+                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/[0.03]"
                 @click="toggle('{{ $item['key'] }}')"
             >
                 <div>

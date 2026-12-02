@@ -1,37 +1,64 @@
-<x-layouts.admin title="Badges">
-    <x-shared.page-breadcrumb pageTitle="Badges" />
+@php
+    $colors = ['primary', 'success', 'error', 'warning', 'info', 'light', 'dark'];
+@endphp
 
-    <div class="space-y-6">
+<x-layouts.admin title="Badges">
+    <x-shared.page-breadcrumb pageTitle="Badge" />
+
+    <div class="space-y-5 sm:space-y-6">
         <x-shared.component-card title="With Light Background">
-            <div class="flex flex-wrap items-center gap-3">
-                <x-base.badge color="primary">Primary</x-base.badge>
-                <x-base.badge color="success">Success</x-base.badge>
-                <x-base.badge color="error">Error</x-base.badge>
-                <x-base.badge color="warning">Warning</x-base.badge>
-                <x-base.badge color="info">Info</x-base.badge>
-                <x-base.badge color="light">Light</x-base.badge>
-                <x-base.badge color="dark">Dark</x-base.badge>
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color">{{ $color }}</x-base.badge>
+                @endforeach
             </div>
         </x-shared.component-card>
 
         <x-shared.component-card title="With Solid Background">
-            <div class="flex flex-wrap items-center gap-3">
-                <x-base.badge variant="solid" color="primary">Primary</x-base.badge>
-                <x-base.badge variant="solid" color="success">Success</x-base.badge>
-                <x-base.badge variant="solid" color="error">Error</x-base.badge>
-                <x-base.badge variant="solid" color="warning">Warning</x-base.badge>
-                <x-base.badge variant="solid" color="info">Info</x-base.badge>
-                <x-base.badge variant="solid" color="dark">Dark</x-base.badge>
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color" variant="solid">{{ $color }}</x-base.badge>
+                @endforeach
             </div>
         </x-shared.component-card>
 
-        <x-shared.component-card title="With Icons & Sizes">
-            <div class="flex flex-wrap items-center gap-3">
-                <x-base.badge color="primary" size="sm"><x-lucide-sparkles class="h-3 w-3" /> New</x-base.badge>
-                <x-base.badge color="success"><x-lucide-check-circle-2 class="h-3.5 w-3.5" /> Verified</x-base.badge>
-                <x-base.badge color="warning"><x-lucide-clock class="h-3.5 w-3.5" /> Pending</x-base.badge>
-                <x-base.badge color="error"><x-lucide-alert-circle class="h-3.5 w-3.5" /> Failed</x-base.badge>
-                <x-base.badge variant="solid" color="info"><x-lucide-shield-check class="h-3.5 w-3.5" /> Protected</x-base.badge>
+        <x-shared.component-card title="Light Background with Left Icon">
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color">
+                        <x-lucide-plus class="h-3.5 w-3.5" /> {{ $color }}
+                    </x-base.badge>
+                @endforeach
+            </div>
+        </x-shared.component-card>
+
+        <x-shared.component-card title="Solid Background with Left Icon">
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color" variant="solid">
+                        <x-lucide-plus class="h-3.5 w-3.5" /> {{ $color }}
+                    </x-base.badge>
+                @endforeach
+            </div>
+        </x-shared.component-card>
+
+        <x-shared.component-card title="Light Background with Right Icon">
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color">
+                        {{ $color }} <x-lucide-plus class="h-3.5 w-3.5" />
+                    </x-base.badge>
+                @endforeach
+            </div>
+        </x-shared.component-card>
+
+        <x-shared.component-card title="Solid Background with Right Icon">
+            <div class="flex flex-wrap gap-4 sm:items-center sm:justify-center">
+                @foreach ($colors as $color)
+                    <x-base.badge :color="$color" variant="solid">
+                        {{ $color }} <x-lucide-plus class="h-3.5 w-3.5" />
+                    </x-base.badge>
+                @endforeach
             </div>
         </x-shared.component-card>
     </div>

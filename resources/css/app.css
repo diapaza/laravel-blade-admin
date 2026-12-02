@@ -770,3 +770,53 @@ span.flatpickr-weekday,
 .edit-button {
   @apply flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 lg:inline-flex lg:w-auto;
 }
+
+/* Progress bars & spinners (BaseProgressBar / BaseProgressSpinner) */
+.progress-indeterminate {
+  animation: progress-slide 2.8s ease-in-out infinite;
+}
+
+.progress-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+@keyframes progress-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.spinner-rotate {
+  animation: spinner-spin 2.2s linear infinite;
+}
+
+.spinner-dash {
+  stroke-dasharray: 85, 150;
+  stroke-dashoffset: 0;
+  animation: spinner-stroke 2.2s ease-in-out infinite;
+}
+
+@keyframes spinner-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinner-stroke {
+  0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 85, 150; stroke-dashoffset: -35; }
+  100% { stroke-dasharray: 85, 150; stroke-dashoffset: -124; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate { animation-duration: 5s; }
+  .spinner-rotate { animation-duration: 3s; }
+  .spinner-dash { animation: none; stroke-dasharray: 65, 150; }
+}

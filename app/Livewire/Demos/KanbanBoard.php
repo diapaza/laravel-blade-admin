@@ -33,8 +33,8 @@ class KanbanBoard extends Component
                 'title' => 'Pendiente',
                 'color' => '#64748B',
                 'items' => [
-                    ['id' => 't1', 'code' => 'TI-101', 'title' => 'Inventario de laptops Zona A', 'description' => 'Verificar códigos QR y estados de asignación.', 'priority' => 'Alta', 'category' => 'Soporte', 'owner' => 'Carlos Pérez', 'avatar' => '/images/user/user-01.jpg', 'dueDate' => 'Hoy'],
-                    ['id' => 't2', 'code' => 'TI-104', 'title' => 'Actualizar firmware switches Core', 'description' => 'Ventana de mantenimiento en Rack B2.', 'priority' => 'Media', 'category' => 'Redes', 'owner' => 'Ana Torres', 'avatar' => '/images/user/user-02.jpg', 'dueDate' => '04 Dic'],
+                    ['id' => 't1', 'code' => 'TI-101', 'title' => 'Inventario de laptops Zona A', 'description' => 'Verificar códigos QR, cargadores y estados de asignación en almacén.', 'priority' => 'Alta', 'category' => 'Soporte', 'owner' => 'Carlos Pérez', 'avatar' => '/images/user/user-01.jpg', 'dueDate' => 'Hoy', 'checklistDone' => 2, 'checklistTotal' => 4, 'comments' => 3, 'attachments' => 2],
+                    ['id' => 't2', 'code' => 'TI-104', 'title' => 'Actualizar firmware switches Core', 'description' => 'Ventana de mantenimiento programada para Rack B2 con validación de rollback.', 'priority' => 'Media', 'category' => 'Redes', 'owner' => 'Ana Torres', 'avatar' => '/images/user/user-02.jpg', 'dueDate' => '04 Dic', 'checklistDone' => 0, 'checklistTotal' => 3, 'comments' => 1, 'attachments' => 1],
                 ],
             ],
             [
@@ -42,7 +42,8 @@ class KanbanBoard extends Component
                 'title' => 'En Progreso',
                 'color' => '#465FFF',
                 'items' => [
-                    ['id' => 't3', 'code' => 'TI-098', 'title' => 'Mantenimiento Servidor R750', 'description' => 'Cambio de disco NVMe y verificación RAID.', 'priority' => 'Alta', 'category' => 'Infraestructura', 'owner' => 'Luis Gómez', 'avatar' => '/images/user/user-03.jpg', 'dueDate' => '02 Dic'],
+                    ['id' => 't3', 'code' => 'TI-098', 'title' => 'Mantenimiento Servidor R750', 'description' => 'Reemplazo de disco NVMe degradado y reconstrucción de arreglo RAID-10.', 'priority' => 'Alta', 'category' => 'Infraestructura', 'owner' => 'Luis Gómez', 'avatar' => '/images/user/user-03.jpg', 'dueDate' => '02 Dic', 'checklistDone' => 3, 'checklistTotal' => 4, 'comments' => 5, 'attachments' => 3],
+                    ['id' => 't6', 'code' => 'TI-106', 'title' => 'Configurar VLAN invitados', 'description' => 'Aislar tráfico Wi-Fi corporativo del segmento de visitas.', 'priority' => 'Media', 'category' => 'Redes', 'owner' => 'Ana Torres', 'avatar' => '/images/user/user-02.jpg', 'dueDate' => '06 Dic', 'checklistDone' => 1, 'checklistTotal' => 2, 'comments' => 2, 'attachments' => 0],
                 ],
             ],
             [
@@ -50,7 +51,7 @@ class KanbanBoard extends Component
                 'title' => 'En Revisión',
                 'color' => '#F59E0B',
                 'items' => [
-                    ['id' => 't4', 'code' => 'TI-095', 'title' => 'Auditoría de accesos VPN y 2FA', 'description' => 'Revocar credenciales inactivas del trimestre.', 'priority' => 'Baja', 'category' => 'Seguridad', 'owner' => 'María Silva', 'avatar' => '/images/user/user-04.jpg', 'dueDate' => '05 Dic'],
+                    ['id' => 't4', 'code' => 'TI-095', 'title' => 'Auditoría de accesos VPN y 2FA', 'description' => 'Revocar credenciales inactivas del trimestre y validar tokens OTP.', 'priority' => 'Baja', 'category' => 'Seguridad', 'owner' => 'María Silva', 'avatar' => '/images/user/user-04.jpg', 'dueDate' => '05 Dic', 'checklistDone' => 4, 'checklistTotal' => 4, 'comments' => 4, 'attachments' => 2],
                 ],
             ],
             [
@@ -58,7 +59,7 @@ class KanbanBoard extends Component
                 'title' => 'Completado',
                 'color' => '#10B981',
                 'items' => [
-                    ['id' => 't5', 'code' => 'TI-090', 'title' => 'Backup automático diario validado', 'description' => 'Retención de 30 días verificada.', 'priority' => 'Media', 'category' => 'Infraestructura', 'owner' => 'Sofía Castro', 'avatar' => '/images/user/user-06.jpg', 'dueDate' => '29 Nov'],
+                    ['id' => 't5', 'code' => 'TI-090', 'title' => 'Backup automático diario validado', 'description' => 'Política de retención de 30 días y prueba de restauración exitosa.', 'priority' => 'Media', 'category' => 'Infraestructura', 'owner' => 'Sofía Castro', 'avatar' => '/images/user/user-06.jpg', 'dueDate' => '29 Nov', 'checklistDone' => 3, 'checklistTotal' => 3, 'comments' => 2, 'attachments' => 1],
                 ],
             ],
         ];
@@ -85,6 +86,10 @@ class KanbanBoard extends Component
                     'owner' => 'Equipo TI',
                     'avatar' => '/images/user/user-01.jpg',
                     'dueDate' => now()->format('d M'),
+                    'checklistDone' => 0,
+                    'checklistTotal' => 1,
+                    'comments' => 0,
+                    'attachments' => 0,
                 ]);
                 break;
             }
@@ -148,11 +153,15 @@ class KanbanBoard extends Component
         $totalTasks = collect($this->columns)->sum(fn ($c) => count($c['items']));
         $doneCount = count(collect($this->columns)->firstWhere('id', 'done')['items'] ?? []);
         $completionPct = $totalTasks > 0 ? (int) round(($doneCount / $totalTasks) * 100) : 0;
+        $filteredCount = collect($filtered)->sum(fn ($c) => count($c['items']));
+        $criticalCount = collect($filtered)->sum(fn ($c) => collect($c['items'])->where('priority', 'Alta')->count());
 
         return view('livewire.demos.kanban-board', [
             'filteredColumns' => $filtered,
             'totalTasks' => $totalTasks,
             'completionPct' => $completionPct,
+            'filteredCount' => $filteredCount,
+            'criticalCount' => $criticalCount,
         ]);
     }
 }
