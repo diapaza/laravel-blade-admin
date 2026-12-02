@@ -33,6 +33,40 @@ export function createCanvasMapWidget(initialItems: MapAssetItem[] = []) {
     showGrid: true,
     snapToGrid: true,
     gridSize: 20,
+    history: [] as string[],
+    future: [] as string[],
+
+    get canUndo(): boolean {
+      return this.history.length > 0
+    },
+
+    get canRedo(): boolean {
+      return this.future.length > 0
+    },
+
+    pushHistory() {
+      this.history.push(JSON.stringify(this.items))
+      if (this.history.length > 30) this.history.shift()
+      this.future = []
+    },
+
+    undo() {
+      const previous = this.history.pop()
+      if (!previous) return
+      this.future.push(JSON.stringify(this.items))
+      this.items = JSON.parse(previous)
+      this.selectedId = null
+      this.render()
+    },
+
+    redo() {
+      const next = this.future.pop()
+      if (!next) return
+      this.history.push(JSON.stringify(this.items))
+      this.items = JSON.parse(next)
+      this.selectedId = null
+      this.render()
+    },
 
     get selectedItem(): MapAssetItem | null {
       return this.items.find((i) => i.id === this.selectedId) ?? null
@@ -183,6 +217,7 @@ export function createCanvasMapWidget(initialItems: MapAssetItem[] = []) {
         })
 
         group.on('dragend', () => {
+          this.pushHistory()
           let nx = group.x()
           let ny = group.y()
           if (this.snapToGrid) {
@@ -217,6 +252,7 @@ export function createCanvasMapWidget(initialItems: MapAssetItem[] = []) {
 
     deleteSelected() {
       if (!this.selectedId) return
+      this.pushHistory()
       this.items = this.items.filter((i) => i.id !== this.selectedId)
       this.selectedId = null
       this.render()

@@ -4,16 +4,7 @@
 ])
 
 @php
-    $products = [
-        ['name' => 'Macbook pro 13"', 'variants' => 2, 'image' => '/images/product/product-01.jpg', 'category' => 'Laptop', 'price' => '$2399.00', 'status' => 'Delivered'],
-        ['name' => 'Apple Watch Ultra', 'variants' => 1, 'image' => '/images/product/product-02.jpg', 'category' => 'Watch', 'price' => '$879.00', 'status' => 'Pending'],
-        ['name' => 'iPhone 15 Pro Max', 'variants' => 2, 'image' => '/images/product/product-03.jpg', 'category' => 'SmartPhone', 'price' => '$1869.00', 'status' => 'Delivered'],
-        ['name' => 'iPad Pro 3rd Gen', 'variants' => 2, 'image' => '/images/product/product-04.jpg', 'category' => 'Electronics', 'price' => '$1699.00', 'status' => 'Canceled'],
-        ['name' => 'Airpods Pro 2nd Gen', 'variants' => 1, 'image' => '/images/product/product-05.jpg', 'category' => 'Accessories', 'price' => '$240.00', 'status' => 'Delivered'],
-        ['name' => 'Macbook Air M3 15"', 'variants' => 3, 'image' => '/images/product/product-01.jpg', 'category' => 'Laptop', 'price' => '$1499.00', 'status' => 'Pending'],
-        ['name' => 'Apple Watch Series 9', 'variants' => 2, 'image' => '/images/product/product-02.jpg', 'category' => 'Watch', 'price' => '$429.00', 'status' => 'Delivered'],
-        ['name' => 'iPhone 15 Plus', 'variants' => 4, 'image' => '/images/product/product-03.jpg', 'category' => 'SmartPhone', 'price' => '$899.00', 'status' => 'Canceled'],
-    ];
+    $products = \App\Data\ProductData::all();
     $categories = collect($products)->pluck('category')->unique()->values();
     $statuses = ['Delivered', 'Pending', 'Canceled'];
 @endphp

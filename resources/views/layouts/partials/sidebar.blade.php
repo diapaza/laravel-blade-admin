@@ -58,7 +58,7 @@
     </div>
 
     <!-- Scrollable Navigation -->
-    <div class="no-scrollbar flex flex-1 flex-col overflow-y-auto pb-8">
+    <div class="no-scrollbar flex flex-1 flex-col overflow-y-auto pb-8" data-sidebar-scroll>
         <nav class="space-y-6">
             @foreach ($menuGroups as $groupIndex => $group)
                 <div>
@@ -88,6 +88,8 @@
                                     <button
                                         type="button"
                                         class="menu-item group w-full"
+                                        aria-expanded="{{ $isSubActive ? 'true' : 'false' }}"
+                                        :aria-expanded="($store.sidebar.openSubmenu === '{{ $key }}' || {{ $isSubActive ? 'true' : 'false' }})"
                                         :class="[
                                             ($store.sidebar.openSubmenu === '{{ $key }}' || {{ $isSubActive ? 'true' : 'false' }}) ? 'menu-item-active' : 'menu-item-inactive',
                                             !$store.sidebar.isExpanded && !$store.sidebar.isHovered ? 'lg:justify-center' : 'lg:justify-start'
@@ -105,7 +107,7 @@
                                             @endif
                                         </span>
 
-                                        <span x-show="$store.sidebar.isOpen" class="menu-item-text truncate">
+                                        <span x-show="$store.sidebar.isOpen" class="menu-item-text whitespace-nowrap">
                                             {{ $item['name'] }}
                                         </span>
 
@@ -136,8 +138,9 @@
                                                         wire:navigate
                                                         @click="$store.sidebar.closeMobile()"
                                                         class="menu-dropdown-item {{ $subActive ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive' }}"
+                                                        @if ($subActive) aria-current="page" @endif
                                                     >
-                                                        <span class="truncate">{{ $sub['name'] }}</span>
+                                                        <span class="whitespace-nowrap">{{ $sub['name'] }}</span>
                                                         @if (!empty($sub['badge']))
                                                             <span class="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-medium tabular-nums {{ $badgeClass($sub['badgeColor'] ?? 'primary') }}">
                                                                 {{ $sub['badge'] > 99 ? '99+' : $sub['badge'] }}
@@ -155,6 +158,7 @@
                                         @click="$store.sidebar.closeMobile()"
                                         class="menu-item group {{ $isDirectActive ? 'menu-item-active' : 'menu-item-inactive' }}"
                                         :class="!$store.sidebar.isExpanded && !$store.sidebar.isHovered ? 'lg:justify-center' : 'lg:justify-start'"
+                                        @if ($isDirectActive) aria-current="page" @endif
                                     >
                                         <span class="relative {{ $isDirectActive ? 'menu-item-icon-active' : 'menu-item-icon-inactive' }}">
                                             <x-dynamic-component :component="'lucide-' . $item['icon']" class="h-5 w-5" />
@@ -167,7 +171,7 @@
                                             @endif
                                         </span>
 
-                                        <span x-show="$store.sidebar.isOpen" class="menu-item-text truncate">
+                                        <span x-show="$store.sidebar.isOpen" class="menu-item-text whitespace-nowrap">
                                             {{ $item['name'] }}
                                         </span>
 

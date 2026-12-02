@@ -13,9 +13,28 @@ export interface SidebarStore {
   toggleSubmenu(key: string): void
 }
 
+const EXPANDED_KEY = 'tailadmin-sidebar-expanded'
+
+function readExpanded(): boolean {
+  try {
+    const saved = localStorage.getItem(EXPANDED_KEY)
+    return saved === null ? true : saved === 'true'
+  } catch {
+    return true
+  }
+}
+
+function saveExpanded(value: boolean): void {
+  try {
+    localStorage.setItem(EXPANDED_KEY, String(value))
+  } catch {
+    // Storage may be unavailable (private mode); ignore.
+  }
+}
+
 export function registerSidebarStore(Alpine: AlpineInstance): void {
   const store: SidebarStore = {
-    isExpanded: true,
+    isExpanded: readExpanded(),
     isHovered: false,
     isMobileOpen: false,
     openSubmenu: null,
@@ -25,6 +44,7 @@ export function registerSidebarStore(Alpine: AlpineInstance): void {
     toggle() {
       if (window.innerWidth >= 1024) {
         this.isExpanded = !this.isExpanded
+        saveExpanded(this.isExpanded)
       } else {
         this.isMobileOpen = !this.isMobileOpen
       }

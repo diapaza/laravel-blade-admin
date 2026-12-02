@@ -31,6 +31,6 @@
     $colorClass = $palette[$variant][$color] ?? $palette['light']['primary'];
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-1 rounded-full font-medium {$sizeClass} {$colorClass}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-1 rounded-full font-medium capitalize {$sizeClass} {$colorClass}"]) }}>
     {{ $slot }}
 </span>

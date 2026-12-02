@@ -16,15 +16,6 @@
     if (count($ancestors)) {
         $visible = collect($ancestors)->map(fn ($ancestor) => "expanded['{$ancestor}']")->implode(' && ');
     }
-
-    $statusColors = [
-        'Synced' => 'success',
-        'Updated' => 'info',
-        'Pending' => 'warning',
-        'Active' => 'success',
-        'Hiring' => 'warning',
-        'Review' => 'info',
-    ];
 @endphp
 
 <tr class="border-t border-gray-100 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-white/[0.02]" x-show="{{ $visible }}" x-cloak>
@@ -46,7 +37,7 @@
                     <span class="font-medium text-gray-800 dark:text-white/90">{{ $data[$columnKey] ?? '' }}</span>
                 </div>
             @elseif (! empty($column['badge']))
-                <x-base.badge :color="$statusColors[$data[$columnKey] ?? ''] ?? 'light'" size="sm">{{ $data[$columnKey] ?? '' }}</x-base.badge>
+                <x-base.status-badge :status="$data[$columnKey] ?? ''" />
             @else
                 {{ $data[$columnKey] ?? '' }}
             @endif

@@ -46,6 +46,7 @@
         },
     }"
     {{ $attributes->merge(['class' => 'w-full']) }}
+    x-effect="if (query.trim() !== '') { keys.forEach((key) => { expanded[key] = true; }); }"
 >
     @isset($toolbar)
         <div class="mb-3">{{ $toolbar }}</div>

@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? $title . ' | TailAdmin Blade' : 'TailAdmin Blade' }}</title>
+    <title>{{ $title ? $title . ' | TailAdmin' : 'TailAdmin' }}</title>
 
     <script>
         (function () {
@@ -20,9 +20,7 @@
 </head>
 <body class="bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-white/90">
     <div x-data class="min-h-screen xl:flex">
-        @persist('sidebar')
-            @include('layouts.partials.sidebar')
-        @endpersist
+        @include('layouts.partials.sidebar')
 
         <!-- Mobile Backdrop -->
         <div

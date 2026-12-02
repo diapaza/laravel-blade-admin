@@ -24,7 +24,11 @@
                 @endif
 
                 @if ($idx < count($items) - 1)
-                    <span class="text-gray-400 dark:text-gray-600" aria-hidden="true">{{ $separator }}</span>
+                    @if ($separator === 'chevron' || $separator === '>')
+                        <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true" />
+                    @else
+                        <span class="text-gray-400 dark:text-gray-600" aria-hidden="true">{{ $separator }}</span>
+                    @endif
                 @endif
             </li>
         @endforeach

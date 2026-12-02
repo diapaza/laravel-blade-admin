@@ -42,14 +42,7 @@
                             {{ $header }}
                         @endisset
                     </div>
-                    <button
-                        type="button"
-                        aria-label="Cerrar"
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-white"
-                        @click="{{ $state }} = false"
-                    >
-                        <x-lucide-x class="h-5 w-5" />
-                    </button>
+                    <x-base.close-button aria-label="Cerrar" @click="{{ $state }} = false" />
                 </header>
             @endif
 

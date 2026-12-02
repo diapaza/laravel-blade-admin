@@ -3,6 +3,9 @@ export interface AlpineInstance {
   data: (name: string, callback: (...args: unknown[]) => Record<string, unknown>) => void
 }
 
+export type DialogMode = 'confirm' | 'alert' | 'prompt'
+export type DialogIcon = 'warning' | 'danger' | 'info' | 'success' | 'question'
+
 declare global {
   interface Window {
     Alpine?: AlpineInstance
@@ -18,6 +21,7 @@ declare global {
     $dialog?: {
       confirm: (options: DialogOptions) => Promise<boolean>
       alert: (options: DialogOptions) => Promise<boolean>
+      prompt: (options: DialogOptions) => Promise<string | null>
     }
   }
 }
@@ -28,5 +32,7 @@ export interface DialogOptions {
   confirmLabel?: string
   cancelLabel?: string
   destructive?: boolean
-  icon?: 'warning' | 'danger' | 'info' | 'success'
+  icon?: DialogIcon
+  placeholder?: string
+  initialValue?: string
 }

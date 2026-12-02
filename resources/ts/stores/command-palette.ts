@@ -40,6 +40,7 @@ export function registerCommandPaletteStore(Alpine: AlpineInstance): void {
     },
     setItems(items) {
       this.items = items
+      this.activeIndex = 0
     },
     open() {
       this.query = ''

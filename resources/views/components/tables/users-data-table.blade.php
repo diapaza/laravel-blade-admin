@@ -5,11 +5,7 @@
 ])
 
 @php
-    $statusClasses = [
-        'Active' => 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-500',
-        'Pending' => 'bg-warning-50 text-warning-700 dark:bg-warning-500/15 dark:text-warning-400',
-        'Cancel' => 'bg-error-50 text-error-700 dark:bg-error-500/15 dark:text-error-500',
-    ];
+    //
 @endphp
 
 <div
@@ -18,6 +14,8 @@
         page: 1,
         perPage: {{ (int) ($pageSize ?? 0) }},
         rows: @js(array_values($rows)),
+        sortKey: '',
+        sortDir: 'asc',
         get filtered() {
             const q = this.search.trim().toLowerCase();
             if (!q) return this.rows;
@@ -28,13 +26,21 @@
                     .includes(q)
             );
         },
+        get sorted() {
+            if (!this.sortKey) return this.filtered;
+            const direction = this.sortDir === 'asc' ? 1 : -1;
+            return [...this.filtered].sort((a, b) => {
+                const result = String(a[this.sortKey]).localeCompare(String(b[this.sortKey]), undefined, { numeric: true });
+                return result * direction;
+            });
+        },
         get totalPages() {
-            return this.perPage > 0 ? Math.max(1, Math.ceil(this.filtered.length / this.perPage)) : 1;
+            return this.perPage > 0 ? Math.max(1, Math.ceil(this.sorted.length / this.perPage)) : 1;
         },
         get paged() {
-            if (this.perPage <= 0) return this.filtered;
+            if (this.perPage <= 0) return this.sorted;
             const start = (this.page - 1) * this.perPage;
-            return this.filtered.slice(start, start + this.perPage);
+            return this.sorted.slice(start, start + this.perPage);
         },
         get pages() {
             const total = this.totalPages;
@@ -44,6 +50,15 @@
             const end = Math.min(total, start + 4);
             for (let i = start; i <= end; i++) list.push(i);
             return list;
+        },
+        sortBy(key) {
+            if (this.sortKey === key) {
+                this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                this.sortKey = key;
+                this.sortDir = 'asc';
+            }
+            this.page = 1;
         },
         go(page) {
             this.page = Math.min(Math.max(1, page), this.totalPages);
@@ -65,10 +80,19 @@
             <table class="min-w-full">
                 <thead>
                     <tr class="border-b border-gray-200 dark:border-gray-700">
-                        <th class="px-5 py-3 text-left text-theme-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6">Name</th>
-                        <th class="px-5 py-3 text-left text-theme-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6">Role</th>
-                        <th class="px-5 py-3 text-left text-theme-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6">Status</th>
-                        <th class="px-5 py-3 text-left text-theme-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6">Registered</th>
+                        @foreach ([
+                            ['key' => 'name', 'label' => 'Name'],
+                            ['key' => 'role', 'label' => 'Role'],
+                            ['key' => 'status', 'label' => 'Status'],
+                            ['key' => 'registered', 'label' => 'Registered'],
+                        ] as $column)
+                            <th class="px-5 py-3 text-left text-theme-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6" :aria-sort="sortKey === '{{ $column['key'] }}' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                                <button type="button" class="inline-flex select-none items-center gap-1" @click="sortBy('{{ $column['key'] }}')">
+                                    {{ $column['label'] }}
+                                    <span class="text-gray-400" x-show="sortKey === '{{ $column['key'] }}'" x-cloak x-text="sortDir === 'asc' ? '▲' : '▼'"></span>
+                                </button>
+                            </th>
+                        @endforeach
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 dark:divide-gray-700">

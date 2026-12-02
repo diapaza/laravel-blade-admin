@@ -22,6 +22,24 @@ class KanbanBoard extends Component
 
     public string $newColumnId = 'todo';
 
+    public bool $editOpen = false;
+
+    public ?string $editingId = null;
+
+    public string $editTitle = '';
+
+    public string $editDescription = '';
+
+    public string $editPriority = 'Media';
+
+    public string $editCategory = 'Soporte';
+
+    public string $editOwner = '';
+
+    public string $editingCode = '';
+
+    public string $editingMeta = '';
+
     /** @var array<int, array<string, mixed>> */
     public array $columns = [];
 
@@ -128,6 +146,73 @@ class KanbanBoard extends Component
             $col['items'] = array_values(array_filter($col['items'], fn ($i) => $i['id'] !== $cardId));
         }
         $this->dispatch('toast', type: 'warning', message: 'Tarea eliminada del tablero.');
+    }
+
+    public function openTask(string $cardId): void
+    {
+        $card = $this->findCard($cardId);
+        if (! $card) {
+            return;
+        }
+
+        $this->editingId = $cardId;
+        $this->editingCode = $card['code'];
+        $this->editingMeta = $card['category'] . ' · ' . $card['owner'];
+        $this->editTitle = $card['title'];
+        $this->editDescription = $card['description'];
+        $this->editPriority = $card['priority'];
+        $this->editCategory = $card['category'];
+        $this->editOwner = $card['owner'];
+        $this->editOpen = true;
+    }
+
+    public function saveTask(): void
+    {
+        $this->validate([
+            'editTitle' => 'required|min:3',
+            'editOwner' => 'required',
+        ]);
+
+        if (! $this->editingId) {
+            return;
+        }
+
+        foreach ($this->columns as &$col) {
+            foreach ($col['items'] as &$item) {
+                if ($item['id'] === $this->editingId) {
+                    $item['title'] = trim($this->editTitle);
+                    $item['description'] = trim($this->editDescription);
+                    $item['priority'] = $this->editPriority;
+                    $item['category'] = $this->editCategory;
+                    $item['owner'] = trim($this->editOwner);
+                    break 2;
+                }
+            }
+        }
+
+        $this->editOpen = false;
+        $this->dispatch('toast', type: 'success', message: 'Tarea actualizada correctamente.');
+    }
+
+    public function deleteEditing(): void
+    {
+        if ($this->editingId) {
+            $this->deleteCard($this->editingId);
+        }
+        $this->editOpen = false;
+    }
+
+    private function findCard(string $cardId): ?array
+    {
+        foreach ($this->columns as $col) {
+            foreach ($col['items'] as $item) {
+                if ($item['id'] === $cardId) {
+                    return $item;
+                }
+            }
+        }
+
+        return null;
     }
 
     public function clearFilters(): void

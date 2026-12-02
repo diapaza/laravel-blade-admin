@@ -1,4 +1,4 @@
-<div x-data="{ createOpen: false }" class="space-y-5">
+<div x-data="{ createOpen: false, editOpen: @entangle('editOpen') }" class="space-y-5">
     <!-- Summary Header -->
     <div class="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-theme-sm sm:flex-row sm:items-center sm:justify-between dark:border-gray-800 dark:bg-white/[0.03]">
         <div class="flex items-center gap-3">
@@ -70,6 +70,7 @@
                         @forelse ($col['items'] as $card)
                             <div
                                 wire:key="card-{{ $card['id'] }}"
+                                wire:click="openTask('{{ $card['id'] }}')"
                                 data-dnd-item="true"
                                 data-id="{{ $card['id'] }}"
                                 class="group cursor-grab rounded-xl border border-gray-200 bg-white p-3.5 shadow-2xs transition-all hover:border-brand-300 hover:shadow-theme-sm active:cursor-grabbing dark:border-gray-800 dark:bg-gray-900"
@@ -107,11 +108,11 @@
                                             {{ $card['attachments'] }}
                                         </span>
                                         @if ($col['id'] !== 'done')
-                                            <button type="button" title="Mover a Completado" wire:click="moveCard('{{ $card['id'] }}', 'done')" class="rounded p-1 text-gray-400 hover:bg-success-50 hover:text-success-600">
+                                            <button type="button" title="Mover a Completado" wire:click.stop="moveCard('{{ $card['id'] }}', 'done')" class="rounded p-1 text-gray-400 hover:bg-success-50 hover:text-success-600">
                                                 <x-lucide-check class="h-3.5 w-3.5" />
                                             </button>
                                         @endif
-                                        <button type="button" title="Eliminar" wire:click="deleteCard('{{ $card['id'] }}')" class="rounded p-1 text-gray-400 hover:bg-error-50 hover:text-error-600">
+                                        <button type="button" title="Eliminar" wire:click.stop="deleteCard('{{ $card['id'] }}')" class="rounded p-1 text-gray-400 hover:bg-error-50 hover:text-error-600">
                                             <x-lucide-trash-2 class="h-3.5 w-3.5" />
                                         </button>
                                     </div>
@@ -156,4 +157,46 @@
                 <x-base.button wire:click="addTask" @click="createOpen = false">Crear tarea</x-base.button>
             </x-slot:actions>
         </x-base.modal>
+
+    <x-base.drawer
+        state="editOpen"
+        side="right"
+        :title="$editingCode ?: 'Detalle de Tarea'"
+        :subtitle="$editingMeta"
+    >
+        <div class="space-y-4">
+            <div>
+                <x-base.label required>Título</x-base.label>
+                <x-base.input wire:model="editTitle" />
+                @error('editTitle') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <x-base.label>Descripción</x-base.label>
+                <x-base.textarea wire:model="editDescription" rows="4" />
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <x-base.label>Prioridad</x-base.label>
+                    <x-base.select wire:model="editPriority" :options="['Alta', 'Media', 'Baja']" />
+                </div>
+                <div>
+                    <x-base.label>Categoría</x-base.label>
+                    <x-base.select wire:model="editCategory" :options="['Infraestructura', 'Seguridad', 'Redes', 'Soporte']" />
+                </div>
+            </div>
+            <div>
+                <x-base.label required>Responsable</x-base.label>
+                <x-base.input wire:model="editOwner" />
+                @error('editOwner') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+            </div>
+        </div>
+
+        <x-slot:footer>
+            <x-base.button variant="danger" size="sm" wire:click="deleteEditing" class="mr-auto">
+                <x-lucide-trash-2 class="h-3.5 w-3.5" /> Eliminar
+            </x-base.button>
+            <x-base.button variant="outline" @click="editOpen = false">Cancelar</x-base.button>
+            <x-base.button wire:click="saveTask">Guardar cambios</x-base.button>
+        </x-slot:footer>
+    </x-base.drawer>
 </div>

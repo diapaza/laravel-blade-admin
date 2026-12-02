@@ -6,9 +6,9 @@
 
 @php
     $sizeClasses = match ($size) {
-        'sm' => 'px-3.5 py-2 text-xs',
-        'lg' => 'px-5 py-3 text-base',
-        default => 'px-4 py-2.5 text-sm',
+        'sm' => 'px-4 py-2 text-sm',
+        'lg' => 'px-6 py-3.5 text-base',
+        default => 'px-5 py-3 text-sm',
     };
 
     $variantClasses = match ($variant) {

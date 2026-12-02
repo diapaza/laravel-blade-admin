@@ -42,4 +42,37 @@ document.addEventListener('livewire:navigated', () => {
   const isDark =
     saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.classList.toggle('dark', isDark)
+
+  window.setTimeout(() => scrollSidebarToActive('smooth'), 350)
 })
+
+function scrollSidebarToActive(behavior: ScrollBehavior = 'auto'): void {
+  const container = document.querySelector<HTMLElement>('[data-sidebar-scroll]')
+  if (!container) return
+
+  const active = container.querySelector<HTMLElement>('[aria-current="page"]')
+  if (!active) return
+
+  const containerRect = container.getBoundingClientRect()
+  const activeRect = active.getBoundingClientRect()
+  const isVisible =
+    activeRect.top >= containerRect.top + 12 && activeRect.bottom <= containerRect.bottom - 12
+
+  if (isVisible) return
+
+  const offsetTop = activeRect.top - containerRect.top + container.scrollTop
+  const target = Math.max(
+    0,
+    offsetTop - container.clientHeight / 2 + active.clientHeight / 2,
+  )
+
+  container.scrollTo({ top: target, behavior })
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    window.setTimeout(() => scrollSidebarToActive('auto'), 300)
+  })
+} else {
+  window.setTimeout(() => scrollSidebarToActive('auto'), 300)
+}

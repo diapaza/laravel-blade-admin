@@ -4,9 +4,13 @@
     'contentClass' => '',
 ])
 
+@php
+    $hasHeader = $title || isset($header);
+@endphp
+
 <div {{ $attributes->merge(['class' => 'rounded-2xl border border-gray-200 bg-white shadow-theme-sm dark:border-gray-800 dark:bg-white/[0.03]']) }}>
-    @if ($title || isset($header))
-        <div class="border-b border-gray-100 px-6 py-5 dark:border-gray-800">
+    @if ($hasHeader)
+        <div class="px-6 py-5">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     @if ($title)
@@ -23,7 +27,7 @@
         </div>
     @endif
 
-    <div class="p-4 sm:p-6 {{ $contentClass }}">
+    <div class="{{ $hasHeader ? 'border-t border-gray-100 dark:border-gray-800' : '' }} p-4 sm:p-6 {{ $contentClass }}">
         {{ $slot }}
     </div>
 

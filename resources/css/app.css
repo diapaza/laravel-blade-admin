@@ -205,7 +205,7 @@ layer(base);
 }
 
 @utility menu-item-active {
-  @apply bg-white/10 text-white;
+  @apply bg-white/10 text-white font-semibold;
 }
 
 @utility menu-item-inactive {
@@ -217,7 +217,7 @@ layer(base);
 }
 
 @utility menu-item-icon-active {
-  @apply text-white;
+  @apply text-white [&>svg]:stroke-[2.5];
 }
 
 @utility menu-item-icon-inactive {
@@ -241,7 +241,7 @@ layer(base);
 }
 
 @utility menu-dropdown-item-active {
-  @apply bg-white/10 text-white;
+  @apply bg-white/10 text-white font-semibold;
 }
 
 @utility menu-dropdown-item-inactive {
