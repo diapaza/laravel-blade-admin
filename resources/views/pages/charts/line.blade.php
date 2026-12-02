@@ -1,22 +1,42 @@
 @php
     $lineOptions = [
-        'chart' => ['type' => 'line', 'height' => 340, 'toolbar' => ['show' => false]],
-        'colors' => ['#465fff', '#12b76a'],
-        'stroke' => ['curve' => 'smooth', 'width' => 3],
-        'series' => [
-            ['name' => 'Active Users', 'data' => [310, 420, 390, 520, 610, 580, 720, 810, 790, 910, 980, 1120]],
-            ['name' => 'New Signups', 'data' => [120, 150, 140, 210, 260, 240, 310, 340, 330, 405, 450, 490]],
+        'chart' => ['type' => 'area', 'height' => 310, 'toolbar' => ['show' => false]],
+        'colors' => ['#465FFF', '#9CB9FF'],
+        'fill' => ['type' => 'gradient', 'gradient' => ['opacityFrom' => 0.55, 'opacityTo' => 0]],
+        'stroke' => ['curve' => 'straight', 'width' => [2, 2]],
+        'markers' => ['size' => 0],
+        'grid' => [
+            'xaxis' => ['lines' => ['show' => false]],
+            'yaxis' => ['lines' => ['show' => true]],
         ],
-        'xaxis' => ['categories' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']],
+        'dataLabels' => ['enabled' => false],
+        'legend' => ['show' => false],
+        'series' => [
+            ['name' => 'Sales', 'data' => [180, 190, 170, 160, 175, 165, 170, 205, 230, 210, 240, 235]],
+            ['name' => 'Revenue', 'data' => [40, 30, 50, 40, 55, 40, 70, 100, 110, 120, 150, 140]],
+        ],
+        'xaxis' => [
+            'type' => 'category',
+            'categories' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            'axisBorder' => ['show' => false],
+            'axisTicks' => ['show' => false],
+            'tooltip' => ['enabled' => false],
+        ],
     ];
 @endphp
 
 <x-layouts.admin title="Line Chart">
     <x-shared.page-breadcrumb pageTitle="Line Chart" />
 
-    <x-shared.component-card title="Growth Trajectory" desc="Lazy-loaded ApexCharts line series synced with dark mode">
-        <div x-data="apexChart(@js($lineOptions))" class="min-h-[340px]">
-            <div x-ref="canvas"></div>
-        </div>
-    </x-shared.component-card>
+    <div class="space-y-5 sm:space-y-6">
+        <x-shared.component-card title="Line Chart 1">
+            <div class="custom-scrollbar max-w-full overflow-x-auto">
+                <div id="chartThree" class="-ml-4 min-w-[1000px] pl-2 xl:min-w-full">
+                    <div x-data="apexChart(@js($lineOptions))" class="min-h-[310px]">
+                        <div x-ref="canvas"></div>
+                    </div>
+                </div>
+            </div>
+        </x-shared.component-card>
+    </div>
 </x-layouts.admin>
