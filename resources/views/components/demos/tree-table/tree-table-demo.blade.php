@@ -29,7 +29,8 @@
         <x-base.tree-table :nodes="\App\Data\TreeData::resources()" :columns="$iconColumns" :default-expanded="['d0', 'd0-0']" />
     </x-shared.component-card>
 
-    <x-shared.component-card title="Organization TreeTable">
-        <x-base.tree-table :nodes="\App\Data\TreeData::organization()" :columns="$orgColumns" :default-expanded="['eng', 'prod']" />
-    </x-shared.component-card>
+    <x-shared.organization-tree-table
+        :nodes="\App\Data\TreeData::organization()"
+        :columns="$orgColumns"
+    />
 </div>

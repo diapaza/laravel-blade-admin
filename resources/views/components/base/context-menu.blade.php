@@ -2,8 +2,13 @@
     'items' => [],
 ])
 
+@php
+    $menuId = 'context-menu-' . uniqid();
+@endphp
+
 <div
     x-data="{
+        id: @js($menuId),
         open: false,
         x: 0,
         y: 0,
@@ -11,10 +16,12 @@
             e.preventDefault();
             this.x = Math.min(e.clientX, window.innerWidth - 220);
             this.y = Math.min(e.clientY, window.innerHeight - 240);
+            window.dispatchEvent(new CustomEvent('context-menu:open', { detail: { id: this.id } }));
             this.open = true;
         }
     }"
     @contextmenu="show($event)"
+    x-on:context-menu:open.window="if ($event.detail.id !== id) open = false"
     @click.window="open = false"
     @keydown.escape.window="open = false"
     {{ $attributes }}

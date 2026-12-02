@@ -42,7 +42,6 @@
         </div>
 
         <x-shared.global-toast />
-        <x-shared.global-dialog />
         <x-shared.global-command-palette />
     </div>
 

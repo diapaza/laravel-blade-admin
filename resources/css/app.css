@@ -217,7 +217,7 @@ layer(base);
 }
 
 @utility menu-item-icon-active {
-  @apply text-white [&>svg]:stroke-[2.5];
+  @apply text-white [&>svg]:stroke-[3];
 }
 
 @utility menu-item-icon-inactive {
@@ -819,4 +819,179 @@ span.flatpickr-weekday,
   .progress-indeterminate { animation-duration: 5s; }
   .spinner-rotate { animation-duration: 3s; }
   .spinner-dash { animation: none; stroke-dasharray: 65, 150; }
+}
+
+/* SweetAlert2 (Dialog store) */
+.swal-tailadmin-popup {
+  width: min(32rem, calc(100vw - 2rem));
+  border: 1px solid var(--color-gray-200);
+  border-radius: 1rem;
+  background: var(--color-white);
+  padding: 1.5rem;
+  color: var(--color-gray-800);
+  font-family: var(--font-outfit);
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.14);
+}
+
+.swal-tailadmin-title {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: var(--color-gray-800);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.swal-tailadmin-html {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: var(--color-gray-500);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.swal-tailadmin-actions {
+  width: 100%;
+  margin-top: 1.5rem;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.swal-tailadmin-confirm,
+.swal-tailadmin-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.swal-tailadmin-confirm {
+  background: var(--color-brand-500);
+  color: #fff;
+}
+
+.swal-tailadmin-confirm:hover {
+  background: var(--color-brand-600);
+}
+
+.swal-tailadmin-confirm-danger {
+  background: var(--color-error-500);
+}
+
+.swal-tailadmin-confirm-danger:hover {
+  background: var(--color-error-600);
+}
+
+.swal-tailadmin-cancel {
+  border: 1px solid var(--color-gray-300);
+  background: var(--color-white);
+  color: var(--color-gray-700);
+}
+
+.swal-tailadmin-cancel:hover {
+  background: var(--color-gray-50);
+}
+
+.swal-tailadmin-input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0.75rem 0 0;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.5rem;
+  background: transparent;
+  padding: 0 0.75rem;
+  color: var(--color-gray-800);
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.swal-tailadmin-validation {
+  margin-top: 0.5rem;
+  color: var(--color-error-500);
+  font-size: 0.75rem;
+}
+
+.swal2-timer-progress-bar {
+  background: var(--color-brand-500);
+}
+
+.dark .swal-tailadmin-popup {
+  border-color: var(--color-gray-800);
+  background: var(--color-gray-900);
+  color: color-mix(in srgb, var(--color-white) 90%, transparent);
+}
+
+.dark .swal-tailadmin-title {
+  color: color-mix(in srgb, var(--color-white) 90%, transparent);
+}
+
+.dark .swal-tailadmin-html {
+  color: var(--color-gray-400);
+}
+
+.dark .swal-tailadmin-cancel {
+  border-color: var(--color-gray-700);
+  background: var(--color-gray-800);
+  color: var(--color-gray-300);
+}
+
+.dark .swal-tailadmin-cancel:hover {
+  background: color-mix(in srgb, var(--color-white) 5%, transparent);
+}
+
+.dark .swal-tailadmin-input {
+  border-color: var(--color-gray-700);
+  color: color-mix(in srgb, var(--color-white) 90%, transparent);
+}
+
+@keyframes swal-fade {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes swal-bounce {
+  0% { opacity: 0; transform: scale(0.86); }
+  55% { opacity: 1; transform: scale(1.04); }
+  75% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes swal-slide {
+  from { opacity: 0; transform: translateY(-64px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes swal-zoom {
+  from { opacity: 0; transform: scale(0.72); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.swal-animate-fade {
+  animation: swal-fade 0.22s ease-out both !important;
+}
+
+.swal-animate-bounce {
+  animation: swal-bounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+.swal-animate-slide {
+  animation: swal-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.swal-animate-zoom {
+  animation: swal-zoom 0.25s ease-out both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swal-animate-fade,
+  .swal-animate-bounce,
+  .swal-animate-slide,
+  .swal-animate-zoom {
+    animation-duration: 0.01ms !important;
+  }
 }

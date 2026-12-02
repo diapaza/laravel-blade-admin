@@ -19,7 +19,7 @@
         </x-shared.component-card>
     </div>
 
-    <x-shared.component-card title="Process Status Composition">
+    <x-shared.component-card title="Process Status Composition (Shared)">
         <div
             x-data="{
                 progress: 65,
@@ -36,21 +36,28 @@
                     mode="indeterminate"
                 />
 
-                <div class="flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-white/[0.03]">
-                    <div class="flex items-center gap-3">
-                        <div class="relative flex h-11 w-11 items-center justify-center">
+                <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-white/[0.03]">
+                    <div class="flex items-center gap-4">
+                        <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
                             <svg class="h-full w-full -rotate-90" viewBox="0 0 48 48" fill="none">
                                 <circle cx="24" cy="24" r="22" stroke-width="4" class="stroke-gray-200 dark:stroke-gray-800" />
                                 <circle cx="24" cy="24" r="22" stroke-width="4" stroke-linecap="round" :stroke-dasharray="2 * Math.PI * 22" :stroke-dashoffset="2 * Math.PI * 22 * (1 - progress / 100)" class="transition-[stroke-dashoffset] duration-300" :class="progress >= 100 ? 'stroke-success-500' : 'stroke-blue-light-500'" />
                             </svg>
                             <span class="absolute text-[11px] font-semibold text-gray-800 dark:text-white/90" x-text="progress + '%'"></span>
                         </div>
-                        <div>
-                            <p class="text-sm font-medium text-gray-800 dark:text-white/90">Generating monthly report</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">Exporting 1,240 invoices to PDF</p>
+
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="truncate text-sm font-semibold text-gray-800 dark:text-white/90">Generating monthly report</p>
+                                <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="progress >= 100 ? 'bg-success-50 text-success-600 dark:bg-success-500/15 dark:text-success-500' : 'bg-blue-light-50 text-blue-light-500 dark:bg-blue-light-500/15 dark:text-blue-light-500'" x-text="progress >= 100 ? 'Completed' : 'In Progress'"></span>
+                            </div>
+                            <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">Exporting 1,240 invoices to PDF</p>
+
+                            <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
+                                <div class="h-full rounded-full transition-all duration-300" :class="progress >= 100 ? 'bg-success-500' : 'bg-blue-light-500'" :style="`width: ${progress}%`"></div>
+                            </div>
                         </div>
                     </div>
-                    <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="progress >= 100 ? 'bg-success-50 text-success-600 dark:bg-success-500/15 dark:text-success-500' : 'bg-blue-light-50 text-blue-light-500 dark:bg-blue-light-500/15 dark:text-blue-light-500'" x-text="progress >= 100 ? 'Completed' : 'In Progress'"></span>
                 </div>
             </div>
 

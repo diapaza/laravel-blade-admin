@@ -53,6 +53,8 @@ class ComponentsTest extends TestCase
             '<x-base.otp-input />',
             '<x-base.pdf-viewer />',
             "<x-base.breadcrumb :items=\"[['label' => 'Home']]\" />",
+            '<x-shared.file-explorer-tree :nodes="[]" />',
+            '<x-shared.organization-tree-table :nodes="[]" :columns="[]" />',
         ];
 
         foreach ($components as $component) {

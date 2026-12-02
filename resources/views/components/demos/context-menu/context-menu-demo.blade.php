@@ -67,6 +67,7 @@
 
         <div
             x-data="{
+                id: 'file-context-menu',
                 open: false,
                 x: 0,
                 y: 0,
@@ -76,6 +77,7 @@
                     this.file = item;
                     this.x = Math.min(event.clientX, window.innerWidth - 220);
                     this.y = Math.min(event.clientY, window.innerHeight - 220);
+                    window.dispatchEvent(new CustomEvent('context-menu:open', { detail: { id: this.id } }));
                     this.open = true;
                 },
                 action(label) {
@@ -88,6 +90,7 @@
                     $store.toast.success(label + ': ' + this.file.name);
                 },
             }"
+            x-on:context-menu:open.window="if ($event.detail.id !== id) open = false"
             @click.window="open = false"
             @keydown.escape.window="open = false"
         >

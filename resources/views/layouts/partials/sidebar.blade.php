@@ -96,7 +96,10 @@
                                         ]"
                                         @click="$store.sidebar.toggleSubmenu('{{ $key }}')"
                                     >
-                                        <span class="relative menu-item-icon">
+                                        <span
+                                            class="relative"
+                                            :class="($store.sidebar.openSubmenu === '{{ $key }}' || {{ $isSubActive ? 'true' : 'false' }}) ? 'menu-item-icon-active' : 'menu-item-icon-inactive'"
+                                        >
                                             <x-dynamic-component :component="'lucide-' . $item['icon']" class="h-5 w-5" />
                                             @if ($badgeCount > 0)
                                                 <span

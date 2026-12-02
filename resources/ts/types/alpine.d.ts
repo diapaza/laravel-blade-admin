@@ -4,7 +4,8 @@ export interface AlpineInstance {
 }
 
 export type DialogMode = 'confirm' | 'alert' | 'prompt'
-export type DialogIcon = 'warning' | 'danger' | 'info' | 'success' | 'question'
+export type DialogIcon = 'warning' | 'danger' | 'error' | 'info' | 'success' | 'question'
+export type DialogAnimation = 'fade' | 'bounce' | 'slide' | 'zoom'
 
 declare global {
   interface Window {
@@ -29,10 +30,15 @@ declare global {
 export interface DialogOptions {
   title?: string
   description?: string
+  html?: string
   confirmLabel?: string
   cancelLabel?: string
   destructive?: boolean
   icon?: DialogIcon
   placeholder?: string
   initialValue?: string
+  input?: 'text'
+  showCancelButton?: boolean
+  animation?: DialogAnimation
+  timer?: number
 }

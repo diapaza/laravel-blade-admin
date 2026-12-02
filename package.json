@@ -34,6 +34,7 @@
         "@tiptap/pm": "^3.35.1",
         "@tiptap/starter-kit": "^3.35.1",
         "apexcharts": "^8.10.0",
-        "konva": "^10.12.0"
+        "konva": "^10.12.0",
+        "sweetalert2": "^11.26.26"
     }
 }

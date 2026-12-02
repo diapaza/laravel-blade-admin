@@ -35,6 +35,8 @@ arrays grandes dentro de una página o componente.
 - **Alpine** para estado de UI (tabs activas, filtros, modales, drag & drop).
 - **Livewire** para estado de servidor y acciones persistentes (tablas, configuración,
   kanban, stepper).
+- **SweetAlert2** para diálogos animados, a través de `$store.dialog` y `window.$dialog`
+  (implementado en `resources/ts/stores/dialog.ts`). No hay markup propio de diálogos.
 - Los overlays usan `state="variable"`: el componente no crea su propio `x-data` y
   la variable debe existir en el scope padre.
 
@@ -42,8 +44,14 @@ arrays grandes dentro de una página o componente.
 
 - `x-base.modal` / `x-base.drawer`: prop `state` con el nombre de la variable Alpine
   que controla la apertura.
-- `x-base.tree` / `x-base.tree-table`: nodos con `key`, `label`, `icon?`, `children?`,
-  `badge?`, `disabled?`; tree-table añade `data` y `columns`.
+- `x-base.tree`: nodos con `key`, `label`, `icon?`, `children?`, `badge?`,
+  `disabled?`; `mode` acepta `basic`, `single` y `multiple` (con selección
+  propagada y estado indeterminado); `filterable`, `show-lines` y `tree-id`
+  habilitan filtro, guías y control remoto (`tree-expand-all` / `tree-collapse-all`).
+- `x-base.tree-table`: mismos nodos con `data` y `columns`; soporta `mode`,
+  `filterable`, `striped`, `table-id` y celdas de estado con `badge`.
+- `x-shared.file-explorer-tree` y `x-shared.organization-tree-table`: composiciones
+  que añaden card, acciones de expandir/colapsar, filtro y panel de detalle.
 - `x-base.tabs` / `x-base.stepper`: `tabs`/`steps` como arrays de
   `value`, `label`/`title`, `icon?`, `badge?`, `disabled?`; el slot comparte el
   scope `active`.

@@ -17,8 +17,8 @@
         'Mantenimiento' => 'warning',
         'Synced' => 'success',
         'Updated' => 'info',
-        'Hiring' => 'warning',
-        'Review' => 'info',
+        'Hiring' => 'info',
+        'Review' => 'warning',
         'Draft' => 'light',
     ];
 

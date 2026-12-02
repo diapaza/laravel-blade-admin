@@ -1,13 +1,23 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('navigation and shell', () => {
-    test('sidebar highlights and bolds the active route', async ({ page }) => {
+    test('sidebar highlights the active route and bolds its icon', async ({ page }) => {
         await page.goto('/calendar')
 
         const active = page.locator('aside a[aria-current="page"]').filter({ hasText: 'Calendar' }).first()
+        const icon = active.locator('.menu-item-icon-active svg').first()
 
         await expect(active).toBeVisible()
         await expect(active).toHaveCSS('font-weight', '600')
+        await expect(icon).toHaveCSS('stroke-width', '3px')
+    })
+
+    test('sidebar bolds the active parent icon on submenu routes', async ({ page }) => {
+        await page.goto('/form-elements')
+
+        const icon = page.locator('aside button .menu-item-icon-active svg').first()
+
+        await expect(icon).toHaveCSS('stroke-width', '3px')
     })
 
     test('command palette opens, filters and navigates', async ({ page }) => {
@@ -88,10 +98,14 @@ test.describe('overlays', () => {
         await page.goto('/dialogs')
 
         await page.getByRole('button', { name: 'Delete' }).click()
-        await expect(page.getByRole('dialog')).toContainText('Delete item?')
 
-        await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click()
+        const popup = page.locator('.swal2-popup')
+        await expect(popup).toBeVisible()
+        await expect(popup).toContainText('Delete item?')
 
+        await popup.getByRole('button', { name: 'Cancel' }).click()
+
+        await expect(popup).toBeHidden()
         await expect(page.getByText('Last dialog response:')).toContainText('Cancelled')
     })
 
@@ -100,13 +114,31 @@ test.describe('overlays', () => {
 
         await page.getByRole('button', { name: 'Prompt' }).click()
 
-        const input = page.locator('#global-dialog-prompt')
+        const popup = page.locator('.swal2-popup')
+        const input = popup.locator('.swal2-input')
+
+        await expect(popup).toBeVisible()
         await expect(input).toBeFocused()
         await input.fill('Ada Lovelace')
 
-        await page.getByRole('dialog').getByRole('button', { name: 'Aceptar' }).click()
+        await popup.getByRole('button', { name: 'OK' }).click()
 
+        await expect(popup).toBeHidden()
         await expect(page.getByText('Last dialog response:')).toContainText('Hello, Ada Lovelace')
+    })
+
+    test('animated dialog applies the selected SweetAlert animation', async ({ page }) => {
+        await page.goto('/dialogs')
+
+        await page.locator('#dialog-animation').selectOption('zoom')
+        await page.getByRole('button', { name: 'Preview animation' }).click()
+
+        const popup = page.locator('.swal2-popup')
+        await expect(popup).toBeVisible()
+        await expect(popup).toHaveClass(/swal-animate-zoom/)
+
+        await popup.getByRole('button', { name: 'Nice!' }).click()
+        await expect(popup).toBeHidden()
     })
 })
 
@@ -152,16 +184,65 @@ test.describe('form controls', () => {
         await expect(page.locator('th[aria-sort="descending"]')).toContainText('Name')
     })
 
+    test('organization tree table filters and selects rows', async ({ page }) => {
+        await page.goto('/tree-table')
+
+        await page.getByPlaceholder('Filter departments or leads...').fill('frontend')
+
+        await expect(page.getByText('Frontend SPA', { exact: true })).toBeVisible()
+        await expect(page.getByText('Backend API', { exact: true })).toBeHidden()
+
+        await page.getByText('Frontend SPA', { exact: true }).click()
+        await expect(page.getByText('Frontend SPA', { exact: true }).locator('xpath=ancestor::tr')).toHaveClass(/bg-brand-50/)
+    })
+
     test('tree filter keeps matching branches visible', async ({ page }) => {
         await page.goto('/tree')
 
-        await page.getByPlaceholder('Filtrar nodos...').fill('environ')
+        await page.getByPlaceholder('Search nodes...').first().fill('environ')
 
         await expect(page.getByText('Environments', { exact: true }).first()).toBeVisible()
+    })
+
+    test('tree tri-state selection toggles all descendants', async ({ page }) => {
+        await page.goto('/tree')
+
+        const card = page
+            .locator('h3', { hasText: 'Multiple Selection & Filter' })
+            .locator('xpath=ancestor::div[contains(@class, "rounded-2xl")]')
+
+        await expect(card.getByText('Selected:')).toContainText('1')
+
+        await card.getByText('Documents', { exact: true }).click()
+        await expect(card.getByText('Selected:')).toContainText('3')
+
+        await card.getByText('Documents', { exact: true }).click()
+        await expect(card.getByText('Selected:')).toContainText('0')
+    })
+
+    test('file explorer shows the selected node', async ({ page }) => {
+        await page.goto('/tree')
+
+        await page.getByText('BaseTree.vue', { exact: true }).click()
+
+        await expect(page.getByText('Selected Item')).toBeVisible()
+        await expect(page.getByText('src-tree', { exact: true })).toBeVisible()
     })
 })
 
 test.describe('context menu', () => {
+    test('only one context menu stays open at a time', async ({ page }) => {
+        await page.goto('/context-menu')
+
+        await page.getByText('Right-click anywhere in this area').click({ button: 'right' })
+        await expect(page.getByRole('button', { name: 'View Details' })).toBeVisible()
+
+        await page.getByText('Right-click to open nested submenus').click({ button: 'right' })
+
+        await expect(page.getByRole('button', { name: 'View Details' })).toBeHidden()
+        await expect(page.getByRole('button', { name: 'Share' })).toBeVisible()
+    })
+
     test('opens nested submenus on hover', async ({ page }) => {
         await page.goto('/context-menu')
 
@@ -177,5 +258,16 @@ test.describe('context menu', () => {
         await page.getByRole('button', { name: 'Spreadsheet' }).hover()
 
         await expect(page.getByRole('button', { name: 'CSV (.csv)' })).toBeVisible()
+    })
+})
+
+test.describe('progress', () => {
+    test('process status banner renders its loading bar', async ({ page }) => {
+        await page.goto('/progress')
+
+        const card = page.locator('h4', { hasText: 'Syncing database records...' }).locator('xpath=ancestor::div[contains(@class, "rounded-2xl")]')
+
+        await expect(card.locator('[role="progressbar"]')).toHaveCount(2)
+        await expect(card.locator('.progress-indeterminate')).toBeVisible()
     })
 })

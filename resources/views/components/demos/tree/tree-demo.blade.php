@@ -6,7 +6,10 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <x-shared.component-card title="Basic">
-        <x-base.tree :nodes="$basicNodes" :default-expanded="['docs', 'docs-work']" />
+        <x-base.tree
+            :nodes="$basicNodes"
+            :default-expanded="['docs', 'docs-work']"
+        />
     </x-shared.component-card>
 
     <x-shared.component-card title="With Icons & Guide Lines">
@@ -44,3 +47,5 @@
         />
     </x-shared.component-card>
 </div>
+
+<x-shared.file-explorer-tree :nodes="\App\Data\TreeData::project()" />

@@ -173,6 +173,43 @@ class TreeData
     /**
      * @return array<int, array<string, mixed>>
      */
+    public static function project(): array
+    {
+        return [
+            [
+                'key' => 'src',
+                'label' => 'resources/js',
+                'icon' => 'folder',
+                'children' => [
+                    [
+                        'key' => 'src-components',
+                        'label' => 'components',
+                        'icon' => 'folder',
+                        'badge' => 'base',
+                        'children' => [
+                            ['key' => 'src-tree', 'label' => 'BaseTree.vue', 'icon' => 'file-text'],
+                            ['key' => 'src-treetable', 'label' => 'BaseTreeTable.vue', 'icon' => 'file-text'],
+                            ['key' => 'src-tabs', 'label' => 'BaseTabs.vue', 'icon' => 'file-text'],
+                        ],
+                    ],
+                    [
+                        'key' => 'src-views',
+                        'label' => 'views/UiElements',
+                        'icon' => 'folder',
+                        'children' => [
+                            ['key' => 'src-v-tree', 'label' => 'Tree.vue', 'icon' => 'file-text'],
+                            ['key' => 'src-v-tt', 'label' => 'TreeTable.vue', 'icon' => 'file-text'],
+                        ],
+                    ],
+                    ['key' => 'src-app', 'label' => 'app.ts', 'icon' => 'settings'],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public static function organization(): array
     {
         return [
