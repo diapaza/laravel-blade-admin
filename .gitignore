@@ -30,4 +30,5 @@ database/*.sqlite
 database/*.sqlite-journal
 storage/framework/views/*.php
 storage/framework/views/*.blade.php
-
+PLAN-PARIDAD.md
+REVISION-ARQUITECTURA.md
