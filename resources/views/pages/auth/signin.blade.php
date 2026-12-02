@@ -8,6 +8,17 @@
             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Enter your email and password to sign in.</p>
         </div>
 
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" x-data>
+            <x-base.button variant="outline" class="w-full" @click="$store.toast.info('Google OAuth', 'Demo social login clicked.')">
+                <x-lucide-chrome class="h-4 w-4" /> Sign in with Google
+            </x-base.button>
+            <x-base.button variant="outline" class="w-full" @click="$store.toast.info('GitHub OAuth', 'Demo social login clicked.')">
+                <x-lucide-github class="h-4 w-4" /> Sign in with GitHub
+            </x-base.button>
+        </div>
+
+        <x-base.divider label="OR" />
+
         <form class="space-y-4" x-data @submit.prevent="$store.toast.success('Signed in', 'Demo authentication submitted.')">
             <div>
                 <x-base.label :required="true">Email</x-base.label>
