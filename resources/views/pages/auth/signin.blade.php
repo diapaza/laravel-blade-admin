@@ -1,43 +1,60 @@
-<x-layouts.auth title="Sign In">
-    <div class="space-y-6">
-        <div>
-            <a href="{{ route('dashboard') }}" wire:navigate class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400">
-                <x-lucide-arrow-left class="h-4 w-4" /> Back to dashboard
-            </a>
-            <h1 class="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Sign In</h1>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Enter your email and password to sign in.</p>
+<x-layouts.auth
+    title="Sign In"
+    description="Enter your email and password to sign in!"
+>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
+        <x-base.button
+            variant="secondary"
+            class="w-full"
+            @click="$store.toast.info('Google OAuth', 'Demo social login clicked.')"
+        >
+            <x-icons.google /> Sign in with Google
+        </x-base.button>
+        <x-base.button
+            variant="secondary"
+            class="w-full"
+            @click="$store.toast.info('X OAuth', 'Demo social login clicked.')"
+        >
+            <x-icons.x-logo /> Sign in with X
+        </x-base.button>
+    </div>
+
+    <div class="relative py-3 sm:py-5">
+        <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200 dark:border-gray-800"></div>
         </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" x-data>
-            <x-base.button variant="outline" class="w-full" @click="$store.toast.info('Google OAuth', 'Demo social login clicked.')">
-                <x-lucide-chrome class="h-4 w-4" /> Sign in with Google
-            </x-base.button>
-            <x-base.button variant="outline" class="w-full" @click="$store.toast.info('GitHub OAuth', 'Demo social login clicked.')">
-                <x-lucide-github class="h-4 w-4" /> Sign in with GitHub
-            </x-base.button>
+        <div class="relative flex justify-center text-sm">
+            <span class="bg-white p-2 text-gray-400 dark:bg-gray-900 sm:px-5 sm:py-2">Or</span>
         </div>
+    </div>
 
-        <x-base.divider label="OR" />
+    <form @submit.prevent="$store.toast.success('Signed in', 'Demo authentication submitted.')">
+        <div class="space-y-5">
+            <x-base.form-field label="Email" label-for="email" required>
+                <x-base.input id="email" type="email" name="email" placeholder="info@gmail.com" />
+            </x-base.form-field>
 
-        <form class="space-y-4" x-data @submit.prevent="$store.toast.success('Signed in', 'Demo authentication submitted.')">
-            <div>
-                <x-base.label :required="true">Email</x-base.label>
-                <x-base.input type="email" placeholder="info@gmail.com" />
-            </div>
-            <div>
-                <x-base.label :required="true">Password</x-base.label>
-                <x-base.password-input placeholder="Enter your password" />
-            </div>
+            <x-base.form-field label="Password" label-for="password" required>
+                <x-base.password-input id="password" name="password" placeholder="Enter your password" />
+            </x-base.form-field>
+
             <div class="flex items-center justify-between">
                 <x-base.checkbox label="Keep me logged in" />
-                <a href="#" class="text-sm font-medium text-brand-500 hover:text-brand-600">Forgot password?</a>
+                <a href="#" class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400">
+                    Forgot password?
+                </a>
             </div>
-            <x-base.button type="submit" class="w-full">Sign In</x-base.button>
-        </form>
 
-        <p class="text-center text-sm text-gray-500 dark:text-gray-400">
+            <x-base.button type="submit" class="w-full">Sign In</x-base.button>
+        </div>
+    </form>
+
+    <div class="mt-5">
+        <p class="text-center text-sm font-normal text-gray-700 dark:text-gray-400 sm:text-start">
             Don't have an account?
-            <a href="{{ route('auth.signup') }}" wire:navigate class="font-medium text-brand-500 hover:text-brand-600">Sign Up</a>
+            <a href="{{ route('auth.signup') }}" wire:navigate class="text-brand-500 hover:text-brand-600 dark:text-brand-400">
+                Sign Up
+            </a>
         </p>
     </div>
 </x-layouts.auth>

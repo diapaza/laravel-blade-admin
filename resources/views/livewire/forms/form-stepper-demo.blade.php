@@ -1,13 +1,25 @@
+@php
+    $steps = [
+        1 => ['title' => 'Account', 'subtitle' => 'Your details', 'icon' => 'circle-user'],
+        2 => ['title' => 'Workspace', 'subtitle' => 'Team setup', 'icon' => 'settings'],
+        3 => ['title' => 'Verify', 'subtitle' => 'OTP code', 'icon' => 'mail'],
+        4 => ['title' => 'Confirm', 'subtitle' => 'Review & launch', 'icon' => 'check'],
+    ];
+@endphp
+
 <div class="space-y-6">
     <!-- Step Indicators -->
     <div class="flex items-center justify-between gap-2">
-        @foreach ([1 => 'Datos personales', 2 => 'Organización', 3 => 'Confirmación'] as $num => $label)
+        @foreach ($steps as $num => $meta)
             <div class="flex flex-1 items-center gap-2">
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold {{ $step >= $num ? 'bg-brand-500 text-white' : 'bg-gray-200 text-gray-600 dark:bg-gray-800 dark:text-gray-400' }}">
-                    {{ $num }}
+                    <x-dynamic-component :component="'lucide-' . $meta['icon']" class="h-4 w-4" />
                 </span>
-                <span class="hidden text-sm font-medium sm:inline {{ $step >= $num ? 'text-gray-800 dark:text-white' : 'text-gray-400' }}">{{ $label }}</span>
-                @if ($num < 3)
+                <span class="hidden flex-col sm:flex">
+                    <span class="text-sm font-medium {{ $step >= $num ? 'text-gray-800 dark:text-white' : 'text-gray-400' }}">{{ $meta['title'] }}</span>
+                    <span class="text-[11px] {{ $step >= $num ? 'text-gray-500 dark:text-gray-400' : 'text-gray-400' }}">{{ $meta['subtitle'] }}</span>
+                </span>
+                @if ($num < 4)
                     <span class="h-0.5 flex-1 {{ $step > $num ? 'bg-brand-500' : 'bg-gray-200 dark:bg-gray-800' }}"></span>
                 @endif
             </div>
@@ -15,44 +27,91 @@
     </div>
 
     <!-- Step Content -->
-    @if ($step === 1)
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-                <x-base.label label="Nombre completo" required />
-                <x-base.input wire:model="fullName" placeholder="Ej. Carlos Pérez" :error="$errors->has('fullName')" />
-                @error('fullName') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+    <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.02]">
+        @if ($step === 1)
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <x-base.label for="step-name" required>Full Name</x-base.label>
+                    <x-base.input id="step-name" wire:model="fullName" placeholder="Elena Rostova" :error="$errors->has('fullName')" />
+                    @error('fullName') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <x-base.label for="step-email" required>Work Email</x-base.label>
+                    <x-base.input id="step-email" wire:model="email" type="email" placeholder="elena@company.com" :error="$errors->has('email')" />
+                    @error('email') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+                </div>
             </div>
-            <div>
-                <x-base.label label="Correo electrónico" required />
-                <x-base.input wire:model="email" type="email" placeholder="carlos@empresa.com" :error="$errors->has('email')" />
-                @error('email') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+        @elseif ($step === 2)
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <x-base.label for="step-org" required>Organization</x-base.label>
+                    <x-base.input id="step-org" wire:model="organization" placeholder="Acme Corp" :error="$errors->has('organization')" />
+                    @error('organization') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <x-base.label for="step-role" required>Role</x-base.label>
+                    <x-base.select id="step-role" wire:model="role" placeholder="Select role" :options="[
+                        ['value' => 'Admin', 'label' => 'Administrator'],
+                        ['value' => 'Engineer', 'label' => 'Software Engineer'],
+                        ['value' => 'Designer', 'label' => 'Product Designer'],
+                        ['value' => 'Manager', 'label' => 'Team Manager'],
+                    ]" />
+                    @error('role') <p class="mt-1 text-xs text-error-500">{{ $message }}</p> @enderror
+                </div>
             </div>
-        </div>
-    @elseif ($step === 2)
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-                <x-base.label label="Empresa / Área" />
-                <x-base.input wire:model="company" placeholder="Operaciones TI" />
-            </div>
-            <div>
-                <x-base.label label="Rol" />
-                <x-base.select wire:model="role" :options="['Administrador TI', 'Soporte', 'Auditor']" />
-            </div>
-        </div>
-    @else
-        <div class="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm dark:border-gray-800 dark:bg-white/[0.02]">
-            <p><strong>Nombre:</strong> {{ $fullName ?: '—' }}</p>
-            <p class="mt-1"><strong>Email:</strong> {{ $email ?: '—' }}</p>
-            <p class="mt-1"><strong>Área / Rol:</strong> {{ $company ?: 'General' }} · {{ $role }}</p>
-        </div>
-    @endif
+        @elseif ($step === 3)
+            <div class="flex flex-col items-center py-2 text-center">
+                <p class="text-sm font-medium text-gray-800 dark:text-white/90">
+                    Enter the 6-digit verification code sent to
+                    <span class="text-brand-500">{{ $email ?: 'your email' }}</span>
+                </p>
+                <p class="mt-1 text-theme-xs text-gray-500 dark:text-gray-400">
+                    Use demo code <strong class="text-gray-800 dark:text-white/90">123456</strong> to continue.
+                </p>
 
-    <div class="flex justify-between">
-        <x-base.button variant="outline" wire:click="prevStep" :disabled="$step === 1">Anterior</x-base.button>
-        @if ($step < 3)
-            <x-base.button wire:click="nextStep">Siguiente</x-base.button>
+                <div class="mt-5">
+                    <x-base.otp-input :length="6" wire:model="otp" />
+                </div>
+
+                @error('otp')
+                    <p class="mt-2 text-theme-xs text-error-500">{{ $message }}</p>
+                @enderror
+            </div>
         @else
-            <x-base.button wire:click="finish">Finalizar registro</x-base.button>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    @foreach ([
+                        'Full Name' => $fullName,
+                        'Work Email' => $email,
+                        'Organization' => $organization,
+                        'Role' => $role,
+                    ] as $label => $value)
+                        <div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ $label }}</p>
+                            <p class="mt-1 text-sm font-medium text-gray-800 dark:text-white/90">{{ $value ?: '—' }}</p>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="pt-2">
+                    <x-base.checkbox wire:model="acceptTerms" label="I confirm that the workspace details above are accurate." />
+                    @error('acceptTerms')
+                        <p class="mt-1 text-xs text-error-500">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
         @endif
+    </div>
+
+    <div class="flex items-center justify-between">
+        <x-base.button size="sm" variant="outline" wire:click="prevStep" :disabled="$step === 1">Back</x-base.button>
+
+        <div class="flex items-center gap-2">
+            <x-base.button size="sm" variant="outline" wire:click="resetWizard">Reset</x-base.button>
+            @if ($step < 4)
+                <x-base.button size="sm" wire:click="nextStep">Continue</x-base.button>
+            @else
+                <x-base.button size="sm" wire:click="finish">Create Workspace</x-base.button>
+            @endif
+        </div>
     </div>
 </div>
