@@ -8,9 +8,10 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "paths": {
       "@/*": ["./resources/ts/*"]
     }
   },
-  "include": ["resources/ts/**/*.ts", "resources/ts/**/*.d.ts"]
+  "include": ["resources/ts/**/*.ts", "resources/ts/**/*.d.ts", "playwright.config.ts", "tests/e2e/**/*.ts"]
 }
