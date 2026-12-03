@@ -1,59 +1,146 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Blade Admin Template
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plantilla administrativa moderna construida con **Laravel 12**, **Blade clásico**, **TypeScript estricto**, **Alpine.js** y **Tailwind CSS v4**, diseñada bajo una arquitectura limpia por capas (`base` → `shared` → `dominio/demos` → `pages`) para armar módulos empresariales como piezas reutilizables.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ramas del repositorio
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Rama | Estado | Descripción |
+|---|---|---|
+| **`main`** | **Principal (usar esta)** | Versión en **Blade clásico + TypeScript + Alpine.js**, loader animado de marca, toasts con animaciones y PickList con drag & drop. |
+| `base` | Respaldo congelado (`v1.0.0-base`) | Instantánea histórica de respaldo de la versión anterior con Livewire. **No usar para nuevos desarrollos.** |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> **Importante:** Al clonar o descargar este repositorio para iniciar un proyecto nuevo, utiliza **únicamente la rama `main`**.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Descarga e instalación (solo rama `main`)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clonar únicamente la rama `main`
 
-## Laravel Sponsors
+```bash
+git clone --branch main --single-branch https://github.com/SanGabanDevelopers/laravel-template.git mi-proyecto
+cd mi-proyecto
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+*(Si descargas el archivo ZIP desde GitHub, asegúrate de tener seleccionada la rama **`main`** en el selector de ramas antes de pulsar **Code → Download ZIP**).*
 
-### Premium Partners
+### 2. Requisitos previos
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- **PHP** `^8.2`
+- **Composer** `^2.x`
+- **Node.js** `^20.x` y **npm**
 
-## Contributing
+### 3. Configuración inicial
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Puedes usar el script automático de Composer:
 
-## Code of Conduct
+```bash
+composer run setup
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+O ejecutar los pasos manualmente:
 
-## Security Vulnerabilities
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Levantar entorno de desarrollo
 
-## License
+```bash
+composer run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+O en dos terminales separadas:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+---
+
+## Stack tecnológico
+
+- **Backend:** Laravel 12, PHP 8.2+, Blade clásico, `blade-lucide-icons`
+- **Frontend:** TypeScript (`strict: true`), Alpine.js (`^3`) + `@alpinejs/collapse`, Tailwind CSS v4, Vite 7
+- **Widgets integrados:** ApexCharts, FullCalendar, Tiptap (Rich Editor), Konva (Mapa interactivo), SweetAlert2 (Diálogos), FormKit Drag & Drop
+- **QA y Testing:** PHPUnit 11.5 (Feature & Component tests) + Playwright (E2E en Chrome)
+
+---
+
+## Arquitectura del proyecto
+
+La UI sigue una dirección estricta de dependencias:
+
+```text
+pages  ──▶  dominio / demos  ──▶  shared  ──▶  base
+```
+
+| Capa | Ubicación | Responsabilidad |
+|---|---|---|
+| **`base`** | `resources/views/components/base` | Primitivos puros reutilizables (`button`, `input`, `select`, `switch`, `slider`, `otp-input`, `date-picker`, `color-picker`, `tag-input`, `multi-select`, `modal`, `drawer`, `table`, `tree`, `tabs`, etc.) con soporte `x-modelable`. |
+| **`shared`** | `resources/views/components/shared` | Composiciones transversales (`component-card`, `stat-card`, `page-breadcrumb`, `pick-list`, `page-loader`, `san-gaban-loader`, `global-toast`, `global-command-palette`, `settings-row`, etc.). |
+| **`dominio / demos`** | `resources/views/components/{ecommerce,forms,profile,settings,tables,demos}` | Módulos funcionales compuestos a partir de `base` y `shared`. |
+| **`layouts`** | `resources/views/components/layouts` | Shells principales (`admin`, `auth`, `plain`) con prevención de layout shift del sidebar y modo oscuro pre-pintado. |
+| **TypeScript (`stores` & `widgets`)** | `resources/ts/stores` y `resources/ts/widgets` | Estado global (`theme`, `sidebar`, `toast`, `dialog`, `command-palette`, `page-loader`) y lógica de widgets complejos (`kanban`, `configuration-panel`, `form-stepper`, `pick-list`, `calendar`, `chart`, `rich-editor`, `canvas-map`). |
+| **Datos de ejemplo** | `app/Data` | Proveedores de datos desacoplados de las vistas (`MenuConfig`, `KanbanData`, `ConfigurationData`, `PermissionData`, `ProductData`, `UserData`, `TreeData`, etc.). |
+
+Para el detalle completo de contratos y reglas de arquitectura, revisa [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
+---
+
+## Características destacadas
+
+- **Loader global animado de marca:** Transición suave entre páginas con el emblema animado de San Gabán y prevención de saltos del sidebar al cargar.
+- **Toasts animados:** Notificaciones globales (`window.$toast`) con animación de entrada/salida, icono semántico y barra de progreso sincronizada.
+- **PickList interactivo:** Selección dual con filtros, checkboxes opcionales, reordenamiento dentro de la misma lista y arrastre entre listas en la posición exacta.
+- **Paleta de comandos (`Ctrl + K`):** Navegación rápida por teclado a todas las rutas del panel.
+- **Modo oscuro persistente:** Aplicado antes del primer pintado para evitar parpadeos (*FOUC*).
+- **Módulos listos para extender:** Dashboard eCommerce, Kanban Board, Form Stepper con OTP, Panel de Configuración multi-pestaña con exportación JSON, Data Tables, Tree / Tree Table, Calendario y Editor enriquecido.
+
+---
+
+## Comandos útiles
+
+```bash
+# Verificación de tipos TypeScript (modo estricto)
+npm run typecheck
+
+# Compilación de assets para producción
+npm run build
+
+# Pruebas PHPUnit (rutas, componentes base/shared y proveedores de datos)
+php artisan test
+
+# Pruebas E2E con Playwright
+npm run test:e2e
+
+# Apuntar Playwright a otro host local
+E2E_BASE_URL=http://127.0.0.1:8000 npm run test:e2e
+```
+
+---
+
+## Convención de commits
+
+Este repositorio utiliza [Conventional Commits](https://www.conventionalcommits.org/):
+
+- `feat(scope): ...` — nuevas funcionalidades o componentes
+- `fix(scope): ...` — correcciones de errores
+- `refactor(scope): ...` — mejoras internas sin cambiar comportamiento
+- `test(scope): ...` — pruebas unitarias, feature o E2E
+- `docs(scope): ...` — documentación
+- `chore(scope): ...` — dependencias, configuración o tareas de mantenimiento
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo licencia [MIT](https://opensource.org/licenses/MIT).
