@@ -2,6 +2,7 @@ import collapse from '@alpinejs/collapse'
 import Alpine from 'alpinejs'
 import { registerCommandPaletteStore } from '@/stores/command-palette'
 import { registerDialogStore } from '@/stores/dialog'
+import { initPageLoader } from '@/stores/page-loader'
 import { registerSidebarStore } from '@/stores/sidebar'
 import { registerThemeStore } from '@/stores/theme'
 import { registerToastStore } from '@/stores/toast'
@@ -59,6 +60,7 @@ Alpine.data('configurationPanel', (config?: unknown) =>
 )
 
 Alpine.start()
+initPageLoader()
 
 function scrollSidebarToActive(behavior: ScrollBehavior = 'auto'): void {
   const container = document.querySelector<HTMLElement>('[data-sidebar-scroll]')

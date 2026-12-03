@@ -9,15 +9,24 @@
 
     <script>
         (function () {
+            const root = document.documentElement;
+            root.setAttribute('data-app-loading', 'true');
             const saved = localStorage.getItem('theme');
             const isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            document.documentElement.classList.toggle('dark', isDark);
+            root.classList.toggle('dark', isDark);
+            try {
+                if (localStorage.getItem('tailadmin-sidebar-expanded') === 'false') {
+                    root.setAttribute('data-sidebar-collapsed', 'true');
+                }
+            } catch (e) {}
         })();
     </script>
 
     @vite(['resources/css/app.css', 'resources/ts/app.ts'])
 </head>
 <body class="bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-white/90">
+    <x-shared.page-loader />
+
     <div x-data class="min-h-screen xl:flex">
         @include('layouts.partials.sidebar')
 
@@ -30,7 +39,9 @@
         ></div>
 
         <div
-            class="min-w-0 flex-1 transition-all duration-300 ease-in-out"
+            data-main-shell
+            data-shell-transition
+            class="min-w-0 flex-1 transition-all duration-300 ease-in-out lg:ml-[290px]"
             :class="$store.sidebar.isExpanded || $store.sidebar.isHovered ? 'lg:ml-[290px]' : 'lg:ml-[90px]'"
         >
             @include('layouts.partials.header')

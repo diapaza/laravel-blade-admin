@@ -25,6 +25,7 @@ function readExpanded(): boolean {
 }
 
 function saveExpanded(value: boolean): void {
+  document.documentElement.toggleAttribute('data-sidebar-collapsed', !value)
   try {
     localStorage.setItem(EXPANDED_KEY, String(value))
   } catch {

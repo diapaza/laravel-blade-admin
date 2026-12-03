@@ -63,6 +63,7 @@ export function registerCommandPaletteStore(Alpine: AlpineInstance): void {
       const target = item ?? this.filtered[this.activeIndex]
       if (!target) return
       this.close()
+      window.$pageLoader?.show()
       window.location.href = target.url
     },
   }

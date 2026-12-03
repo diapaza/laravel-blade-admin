@@ -994,4 +994,29 @@ span.flatpickr-weekday,
   .swal-animate-zoom {
     animation-duration: 0.01ms !important;
   }
+
+  .page-loader {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Page Loader & Pre-paint Shell Stability */
+.page-loader[data-state='hidden'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-app-loading='true'] [data-shell-transition] {
+  transition: none !important;
+}
+
+@media (min-width: 1024px) {
+  html[data-app-loading='true'][data-sidebar-collapsed='true'] [data-sidebar-shell] {
+    width: 90px;
+  }
+
+  html[data-app-loading='true'][data-sidebar-collapsed='true'] [data-main-shell] {
+    margin-left: 90px;
+  }
 }

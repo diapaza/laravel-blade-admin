@@ -23,6 +23,10 @@ declare global {
       alert: (options: DialogOptions) => Promise<boolean>
       prompt: (options: DialogOptions) => Promise<string | null>
     }
+    $pageLoader?: {
+      show: () => void
+      hide: () => void
+    }
   }
 }
 

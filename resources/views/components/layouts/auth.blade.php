@@ -14,15 +14,18 @@
 
     <script>
         (function () {
+            const root = document.documentElement;
+            root.setAttribute('data-app-loading', 'true');
             const saved = localStorage.getItem('theme');
             const isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            document.documentElement.classList.toggle('dark', isDark);
+            root.classList.toggle('dark', isDark);
         })();
     </script>
 
     @vite(['resources/css/app.css', 'resources/ts/app.ts'])
 </head>
 <body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-white/90">
+    <x-shared.page-loader />
     <div class="relative z-1 bg-white p-6 dark:bg-gray-900 sm:p-0">
         <div class="relative flex min-h-screen w-full flex-col justify-center lg:h-screen lg:flex-row dark:bg-gray-900">
             <div class="flex w-full flex-1 flex-col lg:w-1/2">

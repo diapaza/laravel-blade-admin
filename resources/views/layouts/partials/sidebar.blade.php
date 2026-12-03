@@ -25,13 +25,15 @@
 
 <aside
     x-data
+    data-sidebar-shell
+    data-shell-transition
     :class="{
         'lg:w-[290px]': $store.sidebar.isOpen,
         'lg:w-[90px]': !$store.sidebar.isExpanded && !$store.sidebar.isHovered,
         'translate-x-0 w-[290px]': $store.sidebar.isMobileOpen,
         '-translate-x-full': !$store.sidebar.isMobileOpen,
     }"
-    class="fixed left-0 top-0 z-99999 mt-16 flex h-screen flex-col border-r border-sidebar-border bg-sidebar-bg px-5 text-sidebar-text transition-all duration-300 ease-in-out dark:bg-sidebar-bg-dark lg:mt-0 lg:translate-x-0"
+    class="fixed left-0 top-0 z-99999 mt-16 flex h-screen w-[290px] -translate-x-full flex-col border-r border-sidebar-border bg-sidebar-bg px-5 text-sidebar-text transition-all duration-300 ease-in-out dark:bg-sidebar-bg-dark lg:mt-0 lg:w-[290px] lg:translate-x-0"
     @mouseenter="$store.sidebar.setHovered(true)"
     @mouseleave="$store.sidebar.setHovered(false)"
 >
