@@ -280,6 +280,29 @@ test.describe('migrated blade + typescript widgets', () => {
         await expect(page.getByText('Permisos asignados').locator('xpath=ancestor::div[contains(@class, "rounded-xl")]').getByText('users.view', { exact: true })).toBeVisible()
     })
 
+    test('picklist supports same-list reorder and cross-list drag and drop', async ({ page }) => {
+        await page.goto('/pick-list')
+
+        const firstCard = page.locator('h3', { hasText: 'Basic' }).locator('xpath=ancestor::div[contains(@class, "rounded-2xl")]')
+        const sourcePanel = firstCard.getByText('Available Products').locator('xpath=ancestor::div[contains(@class, "rounded-xl")]')
+        const targetPanel = firstCard.getByText('Selected Products').locator('xpath=ancestor::div[contains(@class, "rounded-xl")]')
+
+        const firstSourceItem = sourcePanel.locator('li[draggable="true"]').nth(0)
+        const thirdSourceItem = sourcePanel.locator('li[draggable="true"]').nth(2)
+        const movedName = (await firstSourceItem.locator('p').first().textContent())?.trim() ?? ''
+
+        // Reorder within same list
+        await firstSourceItem.dragTo(thirdSourceItem)
+        await expect(sourcePanel.locator('li[draggable="true"]').nth(0)).not.toContainText(movedName)
+
+        // Drag across to target list
+        const draggedItem = sourcePanel.locator('li[draggable="true"]', { hasText: movedName }).first()
+        const firstTargetItem = targetPanel.locator('li[draggable="true"]').first()
+        await draggedItem.dragTo(firstTargetItem)
+
+        await expect(targetPanel.locator('li[draggable="true"]', { hasText: movedName })).toBeVisible()
+    })
+
     test('onboarding form stepper validates and advances steps', async ({ page }) => {
         await page.goto('/form-stepper')
 
