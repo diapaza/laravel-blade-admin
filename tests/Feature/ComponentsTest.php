@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Data\ConfigurationData;
 use App\Data\DeviceData;
+use App\Data\KanbanData;
+use App\Data\PermissionData;
 use App\Data\ProductData;
 use App\Data\TreeData;
 use App\Data\UserData;
@@ -19,6 +22,10 @@ class ComponentsTest extends TestCase
         $this->assertNotEmpty(TreeData::basic());
         $this->assertNotEmpty(TreeData::icons());
         $this->assertNotEmpty(TreeData::files());
+        $this->assertCount(4, KanbanData::columns());
+        $this->assertNotEmpty(PermissionData::rolePermissions()['source']);
+        $this->assertNotEmpty(ConfigurationData::defaults());
+        $this->assertCount(3, ConfigurationData::sessions());
     }
 
     public function test_base_components_render(): void

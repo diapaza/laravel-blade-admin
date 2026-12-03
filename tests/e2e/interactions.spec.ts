@@ -271,3 +271,46 @@ test.describe('progress', () => {
         await expect(card.locator('.progress-indeterminate')).toBeVisible()
     })
 })
+
+test.describe('migrated blade + typescript widgets', () => {
+    test('role permissions picklist moves items between lists', async ({ page }) => {
+        await page.goto('/pick-list')
+
+        await page.getByText('users.view', { exact: true }).click()
+        await expect(page.getByText('Permisos asignados').locator('xpath=ancestor::div[contains(@class, "rounded-xl")]').getByText('users.view', { exact: true })).toBeVisible()
+    })
+
+    test('onboarding form stepper validates and advances steps', async ({ page }) => {
+        await page.goto('/form-stepper')
+
+        await page.getByRole('button', { name: 'Continue' }).click()
+        await expect(page.getByText('Full name must be at least 2 characters.')).toBeVisible()
+
+        await page.locator('#step-name').fill('Elena Rostova')
+        await page.locator('#step-email').fill('elena@company.com')
+        await page.getByRole('button', { name: 'Continue' }).click()
+
+        await expect(page.locator('#step-org')).toBeVisible()
+    })
+
+    test('kanban board filters tasks and opens edit drawer', async ({ page }) => {
+        await page.goto('/kanban')
+
+        await page.getByPlaceholder('Buscar código, título o responsable...').fill('R750')
+        await expect(page.getByText('1 Resultados')).toBeVisible()
+
+        await page.getByText('Mantenimiento Servidor R750').click()
+        await expect(page.getByRole('button', { name: 'Guardar cambios' })).toBeVisible()
+    })
+
+    test('configuration panel switches tabs and tracks dirty state', async ({ page }) => {
+        await page.goto('/configuration')
+
+        await expect(page.getByText('Sincronizado')).toBeVisible()
+        await page.locator('#cfg-workspace').fill('TailAdmin Classic Blade')
+        await expect(page.getByText('Sin guardar')).toBeVisible()
+
+        await page.getByRole('button', { name: /Seguridad/ }).click()
+        await expect(page.getByText('Sesiones Activas')).toBeVisible()
+    })
+})
