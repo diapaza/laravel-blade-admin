@@ -7,6 +7,8 @@ export interface ToastItem {
   type: ToastType
   message: string
   description?: string
+  durationMs: number
+  closing: boolean
 }
 
 export interface ToastStore {
@@ -19,18 +21,36 @@ export interface ToastStore {
   dismiss(id: number): void
 }
 
+const EXIT_ANIMATION_MS = 240
 let nextId = 1
 
 export function registerToastStore(Alpine: AlpineInstance): void {
+  const autoTimers = new Map<number, number>()
+
+  const removeNow = (store: ToastStore, id: number): void => {
+    const timer = autoTimers.get(id)
+    if (timer !== undefined) {
+      window.clearTimeout(timer)
+      autoTimers.delete(id)
+    }
+    store.items = store.items.filter((t) => t.id !== id)
+  }
+
   const store: ToastStore = {
     items: [],
     push(type, message, description, durationMs = 4000) {
       const id = nextId++
-      this.items.push({ id, type, message, description })
+      this.items.push({ id, type, message, description, durationMs, closing: false })
+
       if (this.items.length > 5) {
-        this.items.shift()
+        const oldest = this.items[0]
+        if (oldest) removeNow(this, oldest.id)
       }
-      window.setTimeout(() => this.dismiss(id), durationMs)
+
+      const timer = window.setTimeout(() => {
+        Alpine.store<ToastStore>('toast').dismiss(id)
+      }, durationMs)
+      autoTimers.set(id, timer)
     },
     success(message, description) {
       this.push('success', message, description)
@@ -45,7 +65,19 @@ export function registerToastStore(Alpine: AlpineInstance): void {
       this.push('info', message, description)
     },
     dismiss(id) {
-      this.items = this.items.filter((t) => t.id !== id)
+      const target = this.items.find((t) => t.id === id)
+      if (!target || target.closing) return
+
+      const timer = autoTimers.get(id)
+      if (timer !== undefined) {
+        window.clearTimeout(timer)
+        autoTimers.delete(id)
+      }
+
+      target.closing = true
+      window.setTimeout(() => {
+        removeNow(Alpine.store<ToastStore>('toast'), id)
+      }, EXIT_ANIMATION_MS)
     },
   }
 

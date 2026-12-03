@@ -1004,7 +1004,9 @@ span.flatpickr-weekday,
   .sg-loader-emblem,
   .sg-loader-brillos,
   .sg-loader-turbina,
-  .sg-loader-rayo {
+  .sg-loader-rayo,
+  .toast-item,
+  .toast-progress {
     animation: none !important;
   }
 }
@@ -1104,6 +1106,54 @@ span.flatpickr-weekday,
 
 .dark .sg-loader-estructura-path {
   fill: #dbeafe;
+}
+
+/* Global Toast Animations */
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 6px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-2px, 0, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-leave {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0) scale(0.94);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-item[data-state='open'] {
+  animation: toast-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast-item[data-state='closing'] {
+  animation: toast-leave 0.22s ease-in forwards;
+}
+
+.toast-progress {
+  animation: toast-progress var(--toast-duration, 4000ms) linear forwards;
 }
 
 html[data-app-loading='true'] [data-shell-transition] {
