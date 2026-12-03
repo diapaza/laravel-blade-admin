@@ -998,6 +998,15 @@ span.flatpickr-weekday,
   .page-loader {
     transition-duration: 0.01ms !important;
   }
+
+  .sg-loader-ring,
+  .sg-loader-glow,
+  .sg-loader-emblem,
+  .sg-loader-brillos,
+  .sg-loader-turbina,
+  .sg-loader-rayo {
+    animation: none !important;
+  }
 }
 
 /* Page Loader & Pre-paint Shell Stability */
@@ -1005,6 +1014,96 @@ span.flatpickr-weekday,
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* San Gabán Brand Loader Animations */
+@keyframes sg-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sg-emblem-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes sg-brillos-shimmer {
+  0%, 100% {
+    opacity: 0.55;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes sg-rayo-charge {
+  0%, 100% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 4px rgba(251, 213, 4, 0.35));
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(251, 213, 4, 0.95));
+    transform: translateX(3px);
+  }
+}
+
+@keyframes sg-glow-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.sg-loader-ring {
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 210deg,
+    #3390d1 275deg,
+    #acdaf4 325deg,
+    #fbd504 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: sg-ring-spin 1.15s linear infinite;
+}
+
+.sg-loader-glow {
+  animation: sg-glow-pulse 1.8s ease-in-out infinite;
+}
+
+.sg-loader-emblem {
+  transform-origin: center;
+  animation: sg-emblem-breathe 1.8s ease-in-out infinite;
+}
+
+.sg-loader-brillos {
+  animation: sg-brillos-shimmer 1.4s ease-in-out infinite;
+}
+
+.sg-loader-rayo {
+  transform-origin: center;
+  animation: sg-rayo-charge 1.15s ease-in-out infinite;
+}
+
+.dark .sg-loader-estructura-path {
+  fill: #dbeafe;
 }
 
 html[data-app-loading='true'] [data-shell-transition] {

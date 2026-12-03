@@ -63,6 +63,7 @@ class ComponentsTest extends TestCase
             '<x-shared.file-explorer-tree :nodes="[]" />',
             '<x-shared.organization-tree-table :nodes="[]" :columns="[]" />',
             '<x-shared.page-loader />',
+            '<x-shared.san-gaban-loader />',
         ];
 
         foreach ($components as $component) {
