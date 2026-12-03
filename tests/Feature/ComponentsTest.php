@@ -62,6 +62,7 @@ class ComponentsTest extends TestCase
             "<x-base.breadcrumb :items=\"[['label' => 'Home']]\" />",
             '<x-shared.file-explorer-tree :nodes="[]" />',
             '<x-shared.organization-tree-table :nodes="[]" :columns="[]" />',
+            '<x-shared.page-loader />',
         ];
 
         foreach ($components as $component) {

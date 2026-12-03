@@ -313,4 +313,16 @@ test.describe('migrated blade + typescript widgets', () => {
         await page.getByRole('button', { name: /Seguridad/ }).click()
         await expect(page.getByText('Sesiones Activas')).toBeVisible()
     })
+
+    test('page loader hides cleanly after load and restores on navigation', async ({ page }) => {
+        await page.goto('/')
+
+        const loader = page.locator('[data-page-loader]')
+        await expect(loader).toHaveAttribute('data-state', 'hidden')
+        await expect(page.locator('html')).not.toHaveAttribute('data-app-loading', 'true')
+
+        await page.locator('aside a[href="/calendar"]').click()
+        await expect(page).toHaveURL(/\/calendar$/)
+        await expect(loader).toHaveAttribute('data-state', 'hidden')
+    })
 })
