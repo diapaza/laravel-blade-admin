@@ -13,7 +13,7 @@ import { createConfigurationPanelWidget } from '@/widgets/configuration-panel'
 import { createDndListWidget } from '@/widgets/dnd'
 import { createFormStepperWidget } from '@/widgets/form-stepper'
 import { createKanbanBoardWidget } from '@/widgets/kanban'
-import { createPickListWidget } from '@/widgets/pick-list'
+import { createDualPickListWidget, createPickListWidget } from '@/widgets/pick-list'
 import { createRichEditorWidget } from '@/widgets/rich-editor'
 
 Alpine.plugin(collapse)
@@ -43,6 +43,11 @@ Alpine.data('dndList', (group?: unknown, selector?: unknown, eventName?: unknown
 )
 Alpine.data('fullCalendarWidget', (events?: unknown) =>
   createCalendarWidget((events ?? []) as Parameters<typeof createCalendarWidget>[0]),
+)
+Alpine.data('dualPickList', (config?: unknown) =>
+  createDualPickListWidget(
+    (config ?? { source: [], target: [] }) as Parameters<typeof createDualPickListWidget>[0],
+  ),
 )
 Alpine.data('pickListWidget', (config?: unknown) =>
   createPickListWidget(

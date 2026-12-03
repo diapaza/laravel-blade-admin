@@ -8,66 +8,16 @@
 ])
 
 <div
-    x-data="{
-        left: @js(array_values($source)),
-        right: @js(array_values($target)),
-        selLeft: [],
-        selRight: [],
-        qLeft: '',
-        qRight: '',
-        dragItem: null,
-        get filteredLeft() {
-            const q = this.qLeft.trim().toLowerCase();
-            if (!q) return this.left;
-            return this.left.filter((item) => (item.name + ' ' + (item.category || '')).toLowerCase().includes(q));
-        },
-        get filteredRight() {
-            const q = this.qRight.trim().toLowerCase();
-            if (!q) return this.right;
-            return this.right.filter((item) => (item.name + ' ' + (item.category || '')).toLowerCase().includes(q));
-        },
-        toggle(side, id) {
-            const key = side === 'left' ? 'selLeft' : 'selRight';
-            if (this[key].includes(id)) {
-                this[key] = this[key].filter((item) => item !== id);
-            } else {
-                this[key].push(id);
-            }
-        },
-        move(side, all = false) {
-            if (side === 'right') {
-                const ids = all ? this.filteredLeft.map((item) => item.id) : this.selLeft;
-                this.right = [...this.right, ...this.left.filter((item) => ids.includes(item.id))];
-                this.left = this.left.filter((item) => !ids.includes(item.id));
-                this.selLeft = [];
-            } else {
-                const ids = all ? this.filteredRight.map((item) => item.id) : this.selRight;
-                this.left = [...this.left, ...this.right.filter((item) => ids.includes(item.id))];
-                this.right = this.right.filter((item) => !ids.includes(item.id));
-                this.selRight = [];
-            }
-        },
-        drop(side) {
-            if (!this.dragItem) return;
-            if (side === 'right' && this.left.some((item) => item.id === this.dragItem.id)) {
-                this.right = [...this.right, this.dragItem];
-                this.left = this.left.filter((item) => item.id !== this.dragItem.id);
-            }
-            if (side === 'left' && this.right.some((item) => item.id === this.dragItem.id)) {
-                this.left = [...this.left, this.dragItem];
-                this.right = this.right.filter((item) => item.id !== this.dragItem.id);
-            }
-            this.dragItem = null;
-        },
-    }"
+    x-data="dualPickList(@js(['source' => array_values($source), 'target' => array_values($target)]))"
     {{ $attributes->merge(['class' => 'w-full']) }}
 >
     <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-[1fr_auto_1fr]">
         <!-- Source panel -->
         <div
-            class="rounded-xl border border-gray-200 bg-gray-50/40 dark:border-gray-800 dark:bg-white/[0.01]"
-            @dragover.prevent
-            @drop.prevent="drop('left')"
+            class="rounded-xl border border-gray-200 bg-gray-50/40 transition-colors dark:border-gray-800 dark:bg-white/[0.01]"
+            :class="dragOverSide === 'source' ? 'ring-2 ring-brand-400/50 border-brand-400 dark:border-brand-500' : ''"
+            @dragover.prevent="onDragOverList('source')"
+            @drop.prevent="onDropOnList('source')"
         >
             <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-800">
                 <div class="flex items-center gap-2">
@@ -82,15 +32,23 @@
                 </div>
             @endif
 
-            <ul class="max-h-72 divide-y divide-gray-100 overflow-y-auto p-1.5 custom-scrollbar dark:divide-gray-800">
+            <ul class="max-h-72 min-h-[120px] divide-y divide-gray-100 overflow-y-auto p-1.5 custom-scrollbar dark:divide-gray-800">
                 <template x-for="item in filteredLeft" :key="item.id">
                     <li
                         draggable="true"
-                        @dragstart="dragItem = item"
+                        :data-picklist-item="item.id"
+                        @dragstart="onDragStart('source', item.id, $event)"
+                        @dragover.prevent.stop="onDragOverItem('source', item.id, $event)"
+                        @drop.prevent.stop="onDropOnItem('source', item.id, $event)"
+                        @dragend="onDragEnd()"
                         @click="toggle('left', item.id)"
-                        class="flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 transition-colors"
-                        :class="selLeft.includes(item.id) ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-white dark:hover:bg-white/[0.03]'"
+                        class="flex cursor-grab items-center gap-3 rounded-lg px-2.5 py-2 transition-colors active:cursor-grabbing"
+                        :class="[
+                            selLeft.includes(item.id) ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-white dark:hover:bg-white/[0.03]',
+                            itemDropClass('source', item.id),
+                        ]"
                     >
+                        <x-lucide-grip-vertical class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" />
                         <input
                             x-show="{{ $showCheckboxes ? 'true' : 'false' }}"
                             type="checkbox"
@@ -98,7 +56,7 @@
                             :checked="selLeft.includes(item.id)"
                             @click.stop="toggle('left', item.id)"
                         />
-                        <img x-show="item.image" :src="item.image" :alt="item.name" class="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                        <img x-show="item.image" :src="item.image" :alt="item.name" class="h-10 w-10 shrink-0 rounded-lg object-cover pointer-events-none" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-medium text-gray-800 dark:text-white/90" x-text="item.name"></p>
                             <p class="text-theme-xs text-gray-500 dark:text-gray-400" x-text="item.category"></p>
@@ -128,9 +86,10 @@
 
         <!-- Target panel -->
         <div
-            class="rounded-xl border border-gray-200 bg-gray-50/40 dark:border-gray-800 dark:bg-white/[0.01]"
-            @dragover.prevent
-            @drop.prevent="drop('right')"
+            class="rounded-xl border border-gray-200 bg-gray-50/40 transition-colors dark:border-gray-800 dark:bg-white/[0.01]"
+            :class="dragOverSide === 'target' ? 'ring-2 ring-brand-400/50 border-brand-400 dark:border-brand-500' : ''"
+            @dragover.prevent="onDragOverList('target')"
+            @drop.prevent="onDropOnList('target')"
         >
             <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-800">
                 <div class="flex items-center gap-2">
@@ -145,15 +104,23 @@
                 </div>
             @endif
 
-            <ul class="max-h-72 divide-y divide-gray-100 overflow-y-auto p-1.5 custom-scrollbar dark:divide-gray-800">
+            <ul class="max-h-72 min-h-[120px] divide-y divide-gray-100 overflow-y-auto p-1.5 custom-scrollbar dark:divide-gray-800">
                 <template x-for="item in filteredRight" :key="item.id">
                     <li
                         draggable="true"
-                        @dragstart="dragItem = item"
+                        :data-picklist-item="item.id"
+                        @dragstart="onDragStart('target', item.id, $event)"
+                        @dragover.prevent.stop="onDragOverItem('target', item.id, $event)"
+                        @drop.prevent.stop="onDropOnItem('target', item.id, $event)"
+                        @dragend="onDragEnd()"
                         @click="toggle('right', item.id)"
-                        class="flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 transition-colors"
-                        :class="selRight.includes(item.id) ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-white dark:hover:bg-white/[0.03]'"
+                        class="flex cursor-grab items-center gap-3 rounded-lg px-2.5 py-2 transition-colors active:cursor-grabbing"
+                        :class="[
+                            selRight.includes(item.id) ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-white dark:hover:bg-white/[0.03]',
+                            itemDropClass('target', item.id),
+                        ]"
                     >
+                        <x-lucide-grip-vertical class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" />
                         <input
                             x-show="{{ $showCheckboxes ? 'true' : 'false' }}"
                             type="checkbox"
@@ -161,7 +128,7 @@
                             :checked="selRight.includes(item.id)"
                             @click.stop="toggle('right', item.id)"
                         />
-                        <img x-show="item.image" :src="item.image" :alt="item.name" class="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                        <img x-show="item.image" :src="item.image" :alt="item.name" class="h-10 w-10 shrink-0 rounded-lg object-cover pointer-events-none" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-medium text-gray-800 dark:text-white/90" x-text="item.name"></p>
                             <p class="text-theme-xs text-gray-500 dark:text-gray-400" x-text="item.category"></p>
