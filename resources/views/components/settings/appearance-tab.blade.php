@@ -1,13 +1,6 @@
-@props([
-    'density' => 'normal',
-    'sidebarExpandedByDefault' => true,
-    'showSidebarBadges' => true,
-    'reducedMotion' => false,
-])
-
 <div class="space-y-6">
     <x-base.card title="Tema de la Interfaz">
-        <div x-data class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <button
                 type="button"
                 @click="$store.theme.set('light')"
@@ -82,8 +75,9 @@
                 @foreach (['compact' => 'Compacta', 'normal' => 'Normal', 'comfortable' => 'Amplia'] as $value => $label)
                     <button
                         type="button"
-                        wire:click="$set('density', '{{ $value }}')"
-                        class="rounded-md px-2.5 py-1 text-xs font-medium transition-all {{ $density === $value ? 'bg-white text-gray-900 shadow-theme-xs dark:bg-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}"
+                        @click="setDensity('{{ $value }}')"
+                        :class="values.density === '{{ $value }}' ? 'bg-white text-gray-900 shadow-theme-xs dark:bg-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+                        class="rounded-md px-2.5 py-1 text-xs font-medium transition-all"
                     >
                         {{ $label }}
                     </button>
@@ -92,15 +86,15 @@
         </x-shared.settings-row>
 
         <x-shared.settings-row title="Sidebar expandido al iniciar" description="Menú lateral desplegado en escritorio." icon="panel-left" icon-tone="neutral">
-            <x-base.switch wire:model.live="sidebarExpandedByDefault" variant="soft" size="sm" :checked="$sidebarExpandedByDefault" />
+            <x-base.switch x-model="values.sidebarExpandedByDefault" @change="markDirty()" variant="soft" size="sm" />
         </x-shared.settings-row>
 
         <x-shared.settings-row title="Contadores en el sidebar" description="Badges numéricos de alertas pendientes." icon="bell" icon-tone="warning">
-            <x-base.switch wire:model.live="showSidebarBadges" variant="soft" size="sm" :checked="$showSidebarBadges" />
+            <x-base.switch x-model="values.showSidebarBadges" @change="markDirty()" variant="soft" size="sm" />
         </x-shared.settings-row>
 
         <x-shared.settings-row title="Reducir animaciones" description="Minimiza transiciones visuales." icon="sparkles" icon-tone="success">
-            <x-base.switch wire:model.live="reducedMotion" variant="soft" size="sm" :checked="$reducedMotion" />
+            <x-base.switch x-model="values.reducedMotion" @change="markDirty()" variant="soft" size="sm" />
         </x-shared.settings-row>
     </x-base.card>
 

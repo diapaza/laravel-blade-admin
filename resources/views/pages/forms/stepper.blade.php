@@ -6,7 +6,7 @@
             title="Account Onboarding Wizard"
             desc="Multi-step form with per-step validation and OTP verification."
         >
-            <livewire:forms.form-stepper-demo />
+            <x-forms.onboarding-stepper />
         </x-shared.component-card>
 
         <x-shared.component-card title="Vertical Non-Linear Stepper">

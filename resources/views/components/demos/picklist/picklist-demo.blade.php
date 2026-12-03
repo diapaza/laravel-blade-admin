@@ -32,7 +32,7 @@
         />
     </x-shared.component-card>
 
-    <x-shared.component-card title="Role Permissions PickList" desc="Livewire dual-list selector for assigning permissions">
-        <livewire:demos.pick-list-demo />
+    <x-shared.component-card title="Role Permissions PickList" desc="Dual-list selector for assigning permissions">
+        <x-demos.picklist.role-permissions-picklist />
     </x-shared.component-card>
 </div>

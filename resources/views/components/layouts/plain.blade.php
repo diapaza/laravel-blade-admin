@@ -16,11 +16,8 @@
     </script>
 
     @vite(['resources/css/app.css', 'resources/ts/app.ts'])
-    @livewireStyles
 </head>
 <body class="bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-white/90">
     {{ $slot }}
-
-    @livewireScripts
 </body>
 </html>

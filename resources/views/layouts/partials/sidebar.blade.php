@@ -40,7 +40,7 @@
         class="flex py-7"
         :class="!$store.sidebar.isExpanded && !$store.sidebar.isHovered ? 'lg:justify-center' : 'justify-start'"
     >
-        <a href="/" wire:navigate class="flex items-center">
+        <a href="/" class="flex items-center">
             <img
                 x-show="$store.sidebar.isOpen"
                 src="/images/logo/logo-dark.svg"
@@ -138,7 +138,6 @@
                                                 <li>
                                                     <a
                                                         href="{{ $sub['path'] }}"
-                                                        wire:navigate
                                                         @click="$store.sidebar.closeMobile()"
                                                         class="menu-dropdown-item {{ $subActive ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive' }}"
                                                         @if ($subActive) aria-current="page" @endif
@@ -157,7 +156,6 @@
                                 @else
                                     <a
                                         href="{{ $item['path'] }}"
-                                        wire:navigate
                                         @click="$store.sidebar.closeMobile()"
                                         class="menu-item group {{ $isDirectActive ? 'menu-item-active' : 'menu-item-inactive' }}"
                                         :class="!$store.sidebar.isExpanded && !$store.sidebar.isHovered ? 'lg:justify-center' : 'lg:justify-start'"

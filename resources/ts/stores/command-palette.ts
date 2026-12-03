@@ -63,11 +63,7 @@ export function registerCommandPaletteStore(Alpine: AlpineInstance): void {
       const target = item ?? this.filtered[this.activeIndex]
       if (!target) return
       this.close()
-      if (window.Livewire?.navigate) {
-        window.Livewire.navigate(target.url)
-      } else {
-        window.location.href = target.url
-      }
+      window.location.href = target.url
     },
   }
 

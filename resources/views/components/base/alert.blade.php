@@ -29,7 +29,7 @@
             @endif
             {{ $slot }}
             @if ($linkHref)
-                <a href="{{ $linkHref }}" wire:navigate class="mt-3 inline-block text-sm font-medium text-gray-500 underline dark:text-gray-400">
+                <a href="{{ $linkHref }}" class="mt-3 inline-block text-sm font-medium text-gray-500 underline dark:text-gray-400">
                     {{ $linkText }}
                 </a>
             @endif

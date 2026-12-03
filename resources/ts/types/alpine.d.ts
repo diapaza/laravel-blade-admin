@@ -1,6 +1,8 @@
 export interface AlpineInstance {
   store: <T = Record<string, unknown>>(name: string, value?: T) => T
   data: (name: string, callback: (...args: unknown[]) => Record<string, unknown>) => void
+  plugin: (plugin: (alpine: AlpineInstance) => void) => void
+  start: () => void
 }
 
 export type DialogMode = 'confirm' | 'alert' | 'prompt'
@@ -10,9 +12,6 @@ export type DialogAnimation = 'fade' | 'bounce' | 'slide' | 'zoom'
 declare global {
   interface Window {
     Alpine?: AlpineInstance
-    Livewire?: {
-      navigate: (url: string) => void
-    }
     $toast?: {
       success: (message: string, description?: string) => void
       error: (message: string, description?: string) => void

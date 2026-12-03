@@ -8,7 +8,7 @@
         @foreach ($items as $idx => $item)
             <li class="inline-flex items-center gap-1.5">
                 @if (!empty($item['to']) && $idx < count($items) - 1)
-                    <a href="{{ $item['to'] }}" wire:navigate class="inline-flex items-center gap-1.5 text-gray-500 transition-colors hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-400">
+                    <a href="{{ $item['to'] }}" class="inline-flex items-center gap-1.5 text-gray-500 transition-colors hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-400">
                         @if (!empty($item['icon']))
                             <x-dynamic-component :component="'lucide-' . $item['icon']" class="h-3.5 w-3.5 shrink-0" />
                         @endif

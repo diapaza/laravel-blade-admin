@@ -24,26 +24,26 @@
 
         <ul class="flex flex-col gap-1 border-b border-gray-200 pb-3 pt-4 dark:border-gray-800">
             <li>
-                <a href="/profile" wire:navigate @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
+                <a href="/profile" @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
                     <x-lucide-circle-user class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300" />
                     Edit profile
                 </a>
             </li>
             <li>
-                <a href="/configuration" wire:navigate @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
+                <a href="/configuration" @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
                     <x-lucide-settings class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300" />
                     Account settings
                 </a>
             </li>
             <li>
-                <a href="/profile" wire:navigate @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
+                <a href="/profile" @click="open = false" class="group flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
                     <x-lucide-info class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300" />
                     Support
                 </a>
             </li>
         </ul>
 
-        <a href="/signin" wire:navigate @click="open = false" class="group mt-3 flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
+        <a href="/signin" @click="open = false" class="group mt-3 flex items-center gap-3 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300">
             <x-lucide-log-out class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300" />
             Sign out
         </a>

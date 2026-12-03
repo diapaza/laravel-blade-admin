@@ -16,7 +16,6 @@
     </script>
 
     @vite(['resources/css/app.css', 'resources/ts/app.ts'])
-    @livewireStyles
 </head>
 <body class="bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-white/90">
     <div x-data class="min-h-screen xl:flex">
@@ -44,7 +43,5 @@
         <x-shared.global-toast />
         <x-shared.global-command-palette />
     </div>
-
-    @livewireScripts
 </body>
 </html>

@@ -8,7 +8,7 @@
 
     $oppositeItems = [
         ['time' => '09:00 AM', 'title' => 'Design Kickoff', 'description' => 'Reviewed component architecture and Tailwind v4 tokens.', 'ring' => 'border-brand-500'],
-        ['time' => '11:30 AM', 'title' => 'API Integration', 'description' => 'Connected Livewire endpoints with Alpine stores.', 'ring' => 'border-blue-light-500'],
+        ['time' => '11:30 AM', 'title' => 'API Integration', 'description' => 'Connected Blade views with TypeScript widgets and Alpine stores.', 'ring' => 'border-blue-light-500'],
         ['time' => '02:15 PM', 'title' => 'QA & Accessibility Audit', 'description' => 'Verified keyboard navigation, contrast, and dark mode.', 'ring' => 'border-warning-500'],
         ['time' => '05:00 PM', 'title' => 'Production Release', 'description' => 'Deployed v2.5.0 with zero downtime.', 'ring' => 'border-success-500'],
     ];
