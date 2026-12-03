@@ -9,12 +9,13 @@
         draft: '',
         add() {
             const v = this.draft.trim();
-            if (v && !this.tags.includes(v)) this.tags.push(v);
+            if (v && !this.tags.includes(v)) this.tags = [...this.tags, v];
             this.draft = '';
         },
-        remove(i) { this.tags.splice(i, 1); }
+        remove(i) { this.tags = this.tags.filter((_, idx) => idx !== i); }
     }"
-    class="flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm shadow-theme-xs focus-within:border-brand-300 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900"
+    x-modelable="tags"
+    {{ $attributes->whereStartsWith('x-model')->merge(['class' => 'flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm shadow-theme-xs focus-within:border-brand-300 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900']) }}
 >
     <template x-for="(tag, idx) in tags" :key="tag">
         <span class="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">

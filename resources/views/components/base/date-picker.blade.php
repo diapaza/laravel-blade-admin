@@ -22,6 +22,7 @@
             return `${d}/${m}/${y}`;
         },
     }"
+    x-modelable="val"
     {{ $attributes->merge(['class' => 'relative w-full']) }}
 >
     <div class="relative flex h-11 w-full items-center rounded-lg border bg-transparent px-4 text-sm shadow-theme-xs focus-within:ring-3 dark:bg-gray-900 {{ $border }}">

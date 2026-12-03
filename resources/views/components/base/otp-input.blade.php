@@ -19,18 +19,32 @@
 
 <div
     x-data="{
+        code: '',
         digits: Array({{ $length }}).fill(''),
+        init() {
+            this.$watch('code', (value) => {
+                const normalized = String(value ?? '').slice(0, {{ $length }});
+                if (normalized === this.digits.join('')) return;
+                this.digits = Array.from({ length: {{ $length }} }, (_, idx) => normalized[idx] ?? '');
+            });
+        },
+        syncCode() {
+            this.code = this.digits.join('');
+        },
         onInput(i, e) {
             const raw = e.target.value;
             const v = (@js($type === 'alphanumeric') ? raw.replace(/[^a-zA-Z0-9]/g, '') : raw.replace(/\D/g, '')).slice(-1);
             this.digits[i] = v;
+            this.syncCode();
             if (v && i < {{ $length - 1 }}) this.$refs['otp_' + (i + 1)]?.focus();
         },
         onBack(i, e) {
             if (!this.digits[i] && i > 0) this.$refs['otp_' + (i - 1)]?.focus();
+            this.$nextTick(() => this.syncCode());
         },
     }"
-    class="flex items-center gap-2"
+    x-modelable="code"
+    {{ $attributes->whereStartsWith('x-model')->merge(['class' => 'flex items-center gap-2']) }}
 >
     @for ($i = 0; $i < $length; $i++)
         @if ($separatorAfter !== null && $i === $separatorAfter)

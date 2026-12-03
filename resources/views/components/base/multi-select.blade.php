@@ -13,7 +13,7 @@
             if (this.selected.includes(val)) {
                 this.selected = this.selected.filter(v => v !== val);
             } else {
-                this.selected.push(val);
+                this.selected = [...this.selected, val];
             }
         },
         labelFor(val) {
@@ -21,8 +21,9 @@
             return found ? found.label : val;
         }
     }"
+    x-modelable="selected"
     @click.outside="open = false"
-    class="relative"
+    {{ $attributes->whereStartsWith('x-model')->merge(['class' => 'relative']) }}
 >
     <div
         @click="open = !open"

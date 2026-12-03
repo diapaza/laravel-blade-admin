@@ -16,6 +16,8 @@
             return Math.min(100, Math.max(0, ((this.val - {{ $min }}) / range) * 100));
         },
     }"
+    x-modelable="val"
+    {{ $attributes->whereStartsWith('x-model') }}
     class="w-full space-y-2"
 >
     <div class="flex items-center justify-between gap-2">
@@ -36,7 +38,7 @@
             min="{{ $min }}"
             max="{{ $max }}"
             step="{{ $step }}"
-            {{ $attributes->merge([
+            {{ $attributes->whereDoesntStartWith('x-model')->merge([
                 'class' => 'relative z-10 h-4 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-hidden [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-brand-500 [&::-webkit-slider-thumb]:shadow-[0_0_0_4px_rgba(70,95,255,0.15)] [&::-moz-range-track]:bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-brand-500',
             ]) }}
         />

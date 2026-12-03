@@ -36,9 +36,11 @@
 
 <label
     x-data="{ on: @js((bool) $checked) }"
+    x-modelable="on"
+    {{ $attributes->whereStartsWith('x-model') }}
     class="inline-flex items-center gap-3 select-none {{ $disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }}"
 >
-    <input type="checkbox" class="sr-only" x-model="on" {{ $disabled ? 'disabled' : '' }} {{ $attributes }} />
+    <input type="checkbox" class="sr-only" x-model="on" {{ $disabled ? 'disabled' : '' }} {{ $attributes->whereDoesntStartWith('x-model') }} />
     <span
         role="switch"
         :aria-checked="on"

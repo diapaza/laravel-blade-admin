@@ -1,4 +1,4 @@
-@props(['text' => null, 'value' => null, 'label' => 'Copiar', 'copiedLabel' => 'Copiado'])
+@props(['text' => null, 'value' => null, 'textExpr' => null, 'label' => 'Copiar', 'copiedLabel' => 'Copiado'])
 
 @php
     $copyContent = $text ?? $value ?? '';
@@ -8,7 +8,8 @@
     x-data="{
         copied: false,
         async copy() {
-            await navigator.clipboard.writeText(@js($copyContent));
+            const payload = {{ $textExpr ? $textExpr : \Illuminate\Support\Js::from($copyContent) }};
+            await navigator.clipboard.writeText(String(payload ?? ''));
             this.copied = true;
             window.$toast?.success('Copiado al portapapeles');
             setTimeout(() => this.copied = false, 1800);
