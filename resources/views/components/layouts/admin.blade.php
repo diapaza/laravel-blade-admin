@@ -42,7 +42,10 @@
             data-main-shell
             data-shell-transition
             class="min-w-0 flex-1 transition-all duration-300 ease-in-out lg:ml-[290px]"
-            :class="$store.sidebar.isExpanded || $store.sidebar.isHovered ? 'lg:ml-[290px]' : 'lg:ml-[90px]'"
+            :class="{
+                'lg:ml-[290px]': $store.sidebar.isExpanded || $store.sidebar.isHovered,
+                'lg:ml-[90px]': !$store.sidebar.isExpanded && !$store.sidebar.isHovered,
+            }"
         >
             @include('layouts.partials.header')
 
