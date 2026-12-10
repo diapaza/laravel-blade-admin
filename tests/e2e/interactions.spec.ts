@@ -71,6 +71,51 @@ test.describe('navigation and shell', () => {
             .poll(() => page.evaluate(() => (window as any).Alpine.store('sidebar').isMobileOpen))
             .toBe(true)
     })
+
+    test('desktop icon mode adapts main shell, header, and body width', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 800 })
+        await page.addInitScript(() => {
+            if (localStorage.getItem('tailadmin-sidebar-expanded') === null) {
+                localStorage.setItem('tailadmin-sidebar-expanded', 'true')
+            }
+        })
+        await page.goto('/')
+
+        const sidebar = page.locator('[data-sidebar-shell]')
+        const mainShell = page.locator('[data-main-shell]')
+        const header = page.locator('[data-main-shell] header')
+        const main = page.locator('[data-main-shell] main')
+
+        await expect(sidebar).toHaveCSS('width', '290px')
+        await expect(mainShell).toHaveCSS('margin-left', '290px')
+
+        // Collapse sidebar into icon mode
+        await page.getByRole('button', { name: 'Toggle sidebar' }).click()
+
+        await expect(sidebar).toHaveCSS('width', '90px')
+        await expect(mainShell).toHaveCSS('margin-left', '90px')
+        await expect(mainShell).not.toHaveClass(/lg:ml-\[290px\]/)
+        await expect(mainShell).toHaveClass(/lg:ml-\[90px\]/)
+        await expect(page.locator('html')).toHaveAttribute('data-sidebar-collapsed', 'true')
+
+        const headerBox = await header.boundingBox()
+        const mainBox = await main.boundingBox()
+        expect(headerBox?.x).toBeCloseTo(90, 0)
+        expect(headerBox?.width).toBeCloseTo(1190, 0)
+        expect(mainBox?.x).toBeCloseTo(90, 0)
+        expect(mainBox?.width).toBeCloseTo(1190, 0)
+
+        // Persisted icon mode after reload keeps layout adapted
+        await page.reload()
+        await expect(sidebar).toHaveCSS('width', '90px')
+        await expect(mainShell).toHaveCSS('margin-left', '90px')
+
+        // Expand back to full width
+        await page.getByRole('button', { name: 'Toggle sidebar' }).click()
+        await expect(sidebar).toHaveCSS('width', '290px')
+        await expect(mainShell).toHaveCSS('margin-left', '290px')
+        await expect(page.locator('html')).not.toHaveAttribute('data-sidebar-collapsed', 'true')
+    })
 })
 
 test.describe('overlays', () => {
